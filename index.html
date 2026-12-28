@@ -95,6 +95,85 @@ footer{padding:27px 6vw;background:var(--acid);display:flex;justify-content:spac
 @media(max-width:980px){.site-header{padding:24px 4vw}.main-nav{gap:15px;font-size:12px}.brand-sub{font-size:11px;letter-spacing:.28em}.hero{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);padding-left:4vw;padding-right:4vw}.hero h1{font-size:clamp(56px,7vw,78px)}.features{gap:14px}.feature{font-size:11px}.feature+.feature{padding-left:15px}.lesson{padding:22px;min-height:380px}.lesson-links a{padding:11px 12px}}
 @media(max-width:700px){html{scroll-snap-type:y proximity}.site-header{position:absolute;padding:20px 18px}.logo{font-size:19px;letter-spacing:.3em}.brand{gap:13px}.brand-divider{height:27px}.brand-sub{display:none}.main-nav{gap:0}.main-nav a:not(.nav-pill){display:none}.nav-pill{font-size:11px;padding:10px 14px}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:95px 22px 34px;gap:0}.hero-copy{padding:0}.eyebrow{font-size:10px;letter-spacing:.32em}.hero h1{font-size:clamp(47px,12.5vw,72px);line-height:.94;margin-top:20px}.hero-tagline{gap:14px;margin:20px 0 24px}.slash{font-size:60px}.hero-tagline p{font-size:12px;letter-spacing:.17em}.hero-actions{gap:18px}.primary-btn{padding:17px 20px;font-size:14px;gap:17px}.play-ring{width:46px;height:46px}.watch-link{font-size:11px;gap:10px}.hero-art{width:min(100%,420px);height:auto;margin:-2px auto 0;max-height:34svh;overflow:visible}.hero-art svg{max-height:34svh}.features{margin-top:auto;padding-top:18px;gap:9px;justify-content:space-between}.feature{gap:6px;font-size:9px}.feature-icon{font-size:21px}.feature+.feature{padding-left:9px}.section{padding:72px 22px}.intro,.format{min-height:auto;grid-template-columns:1fr;gap:26px}.intro-copy,.format-copy p{font-size:15px}.heading{font-size:clamp(39px,10vw,58px)}.symbol-disc{width:190px;grid-row:1}.lessons{min-height:auto}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:19px}.lesson-grid{grid-template-columns:1fr}.lesson{min-height:280px;padding:24px}.lesson h3{margin-top:38px;font-size:34px}.lesson p{font-size:13px}.motivation{min-height:76svh;padding:80px 23px}.motivation h2{font-size:clamp(42px,11vw,62px)}.motivation p{font-size:14px}.slide-progress{right:9px;gap:11px}.slide-progress a{width:7px;height:7px}footer{padding:23px 22px;flex-direction:column;font-size:10px;gap:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-ready .reveal{opacity:1;transform:none}}
+
+/* Approved reference composition: independent desktop and square mobile layouts */
+.site-header{position:absolute;z-index:30;top:0;left:0;width:100%;padding:24px 4.8vw;display:flex;align-items:center;justify-content:space-between}
+.mobile-menu-btn,.mobile-menu-panel{display:none}
+.slide-progress{display:none!important}
+.reference-hero{
+  position:relative;display:block!important;width:100%;height:auto;min-height:0!important;
+  aspect-ratio:16/9;padding:8.7% 5vw 3.4%;overflow:hidden;background:#c8ff16;
+}
+.reference-hero .hero-copy{position:relative;z-index:3;width:51%;max-width:760px;padding:0;margin:0}
+.reference-hero .eyebrow{font-size:clamp(10px,.95vw,14px);letter-spacing:.42em}
+.reference-hero h1{font:500 clamp(54px,6.1vw,100px)/.91 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.055em;margin:28px 0 0;max-width:760px}
+.reference-hero .hero-tagline{display:flex;align-items:center;gap:26px;margin:27px 0 32px}
+.reference-hero .hero-tagline p{font-size:clamp(14px,1.3vw,20px);letter-spacing:.24em;line-height:1.42;font-weight:700;margin:0;max-width:460px;text-transform:uppercase}
+.reference-hero .slash{font-family:Georgia,serif;color:#a00008;font-size:82px;font-style:italic;line-height:.7}
+.reference-hero .hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.reference-hero .primary-btn{min-height:68px;padding:18px 30px;font-size:17px}
+.reference-hero .watch-link{font-size:14px}
+.reference-hero .features{display:flex;align-items:center;gap:24px;margin-top:45px}
+.reference-hero .feature{font-size:13px;gap:13px}
+.reference-hero .feature+.feature{border-left:1px solid #1115;padding-left:25px}
+.reference-hero .feature-icon{font-size:28px}
+.reference-hero-art{
+  position:absolute;z-index:1;right:-1%;top:8%;width:57%;height:90%;
+  background-image:url("assets/hero-reference.webp");background-repeat:no-repeat;
+  background-size:200% 115%;background-position:right 57%;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 9%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 9%);
+}
+@media(max-width:980px) and (min-width:701px){
+ .reference-hero{padding-top:10%;padding-left:4vw;padding-right:4vw}
+ .reference-hero .hero-copy{width:53%}
+ .reference-hero h1{font-size:clamp(50px,6.5vw,74px)}
+ .reference-hero .features{gap:12px;margin-top:32px}
+ .reference-hero .feature{font-size:11px;gap:7px}
+ .reference-hero .feature+.feature{padding-left:14px}
+ .reference-hero .feature-icon{font-size:23px}
+ .reference-hero .primary-btn{min-height:58px;padding:15px 20px;font-size:14px}
+ .reference-hero .watch-link{font-size:12px}
+ .reference-hero .play-ring{width:48px;height:48px}
+}
+@media(max-width:700px){
+ .site-header{position:absolute;padding:17px 18px;align-items:center}
+ .site-header .brand{gap:11px}
+ .site-header .logo{font-size:19px;letter-spacing:.28em}
+ .site-header .brand-divider{height:25px}
+ .site-header .brand-sub{display:inline;font-size:9px;letter-spacing:.2em;white-space:nowrap}
+ .site-header .main-nav{display:none}
+ .mobile-menu-btn{display:block;border:0;background:transparent;color:#080808;font-size:29px;line-height:1;padding:2px 0 2px 12px;cursor:pointer}
+ .mobile-menu-panel{display:none;position:absolute;z-index:40;right:14px;top:62px;min-width:190px;padding:18px 20px;background:#080808;color:#c8ff16;box-shadow:0 12px 30px #0003}
+ .mobile-menu-panel:not([hidden]){display:flex;flex-direction:column;gap:15px}
+ .mobile-menu-panel a{font-size:13px;font-weight:700}
+ .reference-hero{
+   display:block!important;aspect-ratio:1/1;width:100%;height:auto;min-height:0!important;
+   padding:19% 5.5% 4%;overflow:hidden;
+ }
+ .reference-hero .hero-copy{width:100%;max-width:none;padding:0}
+ .reference-hero .eyebrow{font-size:9px;letter-spacing:.31em}
+ .reference-hero h1{position:relative;z-index:3;font-size:clamp(39px,10.7vw,52px);line-height:.91;letter-spacing:-.055em;margin:17px 0 0;width:67%}
+ .reference-hero-art{
+   z-index:1;top:17%;right:-2%;width:68%;height:48%;
+   background-size:205% 145%;background-position:right 63%;
+   -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 13%);
+   mask-image:linear-gradient(to right,transparent 0%,#000 13%);
+ }
+ .reference-hero .hero-tagline{position:absolute;z-index:4;left:5.5%;top:48.2%;gap:13px;margin:0}
+ .reference-hero .slash{font-size:58px}
+ .reference-hero .hero-tagline p{font-size:11px;letter-spacing:.16em;line-height:1.5;max-width:235px}
+ .reference-hero .hero-actions{position:absolute;z-index:4;left:5.5%;top:59.5%;right:5.5%;gap:14px;align-items:flex-start;flex-direction:column}
+ .reference-hero .primary-btn{min-height:0;padding:14px 19px;font-size:13px;gap:17px}
+ .reference-hero .watch-link{font-size:11px;gap:10px}
+ .reference-hero .play-ring{width:42px;height:42px}
+ .reference-hero .features{position:absolute;z-index:4;left:5.5%;right:5.5%;bottom:4.5%;margin:0;gap:0;justify-content:space-between;align-items:flex-start}
+ .reference-hero .feature{gap:5px;font-size:8px;line-height:1.25;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}
+ .reference-hero .feature-icon{font-size:22px}
+ .reference-hero .feature+.feature{padding-left:6px;border-left:1px solid #1114}
+ .reference-hero .features .feature span:last-child{min-height:24px}
+}
+
 </style>
 </head>
 <body>
@@ -106,85 +185,30 @@ footer{padding:27px 6vw;background:var(--acid);display:flex;justify-content:spac
     <a href="#about">О программе</a><a href="#format">Формат</a><a href="#motivation">Для кого</a><a href="#lessons">Программа</a>
     <a class="nav-pill" href="#lessons">Бесплатный доступ&nbsp; ↗</a>
   </nav>
+  <button class="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
 </header>
-
-<nav class="slide-progress" aria-label="Навигация по слайдам">
-  <a href="#top" aria-label="Первый экран" aria-current="true"><span>Главная</span></a>
-  <a href="#about" aria-label="О программе"><span>О программе</span></a>
-  <a href="#format" aria-label="Формат"><span>Формат</span></a>
-  <a href="#lessons" aria-label="Уроки"><span>Уроки</span></a>
-  <a href="#motivation" aria-label="Мотивация"><span>Твой следующий шаг</span></a>
+<nav class="mobile-menu-panel" aria-label="Мобильная навигация" hidden>
+  <a href="#about">О программе</a><a href="#format">Формат</a><a href="#motivation">Для кого</a><a href="#lessons">Программа</a><a href="#lessons">Бесплатный доступ</a>
 </nav>
 
+
+
 <main>
-<section class="hero slide" id="top" aria-labelledby="hero-title">
+<section class="hero slide reference-hero" id="top" aria-labelledby="hero-title">
+  <div class="reference-hero-art" aria-hidden="true"></div>
   <div class="hero-copy reveal">
     <div class="eyebrow">БЕСПЛАТНОЕ ОБУЧЕНИЕ</div>
     <h1 id="hero-title">ПРОФЕССИЯ<br>БИЗНЕС-<br>АССИСТЕНТ</h1>
     <div class="hero-tagline"><span class="slash">╱</span><p>ТВОЯ ТОЧКА<br>В НОВОЙ РЕАЛЬНОСТИ</p></div>
     <div class="hero-actions">
       <a class="primary-btn" href="#lessons">Записаться бесплатно <span aria-hidden="true">→</span></a>
-      <a class="watch-link" href="#lessons"><span class="play-ring" aria-hidden="true">▶</span><span>3 урока<br>о программе</span></a>
+      <a class="watch-link" href="#format"><span class="play-ring" aria-hidden="true">▶</span><span>1 минута<br>о программе</span></a>
     </div>
     <div class="features" aria-label="Особенности обучения">
       <div class="feature"><span class="feature-icon" aria-hidden="true">▱</span><span>Онлайн-<br>формат</span></div>
       <div class="feature"><span class="feature-icon" aria-hidden="true">♧</span><span>Практика<br>на реальных задачах</span></div>
       <div class="feature"><span class="feature-icon" aria-hidden="true">ϟ</span><span>Старт<br>без опыта</span></div>
     </div>
-  </div>
-
-  <div class="hero-art reveal" aria-hidden="true">
-    <svg viewBox="0 0 700 700" role="img" aria-labelledby="art-title">
-      <title id="art-title">Камень со снежным символом, красный круг и лента среди еловых ветвей</title>
-      <defs>
-        <radialGradient id="stoneFill" cx="34%" cy="20%" r="86%"><stop offset="0" stop-color="#82755e"/><stop offset=".36" stop-color="#4c4334"/><stop offset=".78" stop-color="#211e19"/><stop offset="1" stop-color="#120f0c"/></radialGradient>
-        <linearGradient id="stoneFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a19378" stop-opacity=".65"/><stop offset=".42" stop-color="#29251e" stop-opacity="0"/><stop offset="1" stop-color="#080706" stop-opacity=".72"/></linearGradient>
-        <linearGradient id="snowFill" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fffdf5"/><stop offset=".45" stop-color="#e9e4d7"/><stop offset="1" stop-color="#b8b2a4"/></linearGradient>
-        <linearGradient id="ribbonFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1000b"/><stop offset=".45" stop-color="#a90008"/><stop offset="1" stop-color="#650006"/></linearGradient>
-        <filter id="stoneNoise"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="12"/><feColorMatrix values="1 0 0 0 0.1 0 1 0 0 0.08 0 0 1 0 0.04 0 0 0 .18 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
-        <filter id="softShadow" x="-35%" y="-35%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
-        <clipPath id="stoneClip"><path d="M190 592 211 421 266 298 340 177 390 130 445 158 490 230 536 386 573 592Z"/></clipPath>
-      </defs>
-
-      <ellipse cx="395" cy="602" rx="245" ry="38" fill="#43500d" opacity=".22" filter="url(#softShadow)"/>
-      <g class="red-disc"><circle cx="386" cy="290" r="245" fill="#a00008"/></g>
-      <path d="M190 592 211 421 266 298 340 177 390 130 445 158 490 230 536 386 573 592Z" fill="url(#stoneFill)" filter="url(#stoneNoise)"/>
-      <g clip-path="url(#stoneClip)" opacity=".55">
-        <path d="M390 130 335 336 283 592M445 158 423 363 490 592M269 303 358 285 536 386M209 432 350 392 565 470" fill="none" stroke="#a99b80" stroke-width="3" opacity=".22"/>
-        <path d="M390 130 445 158 490 230 536 386 573 592 452 592 413 392Z" fill="url(#stoneFace)"/>
-        <path d="M225 432 340 177 390 130 445 158 365 270Z" fill="#9a8b70" opacity=".18"/>
-      </g>
-      <path d="M190 592 211 421 266 298 340 177 390 130 445 158 490 230 536 386 573 592" fill="none" stroke="#14120f" stroke-width="5" opacity=".7"/>
-
-      <path d="M193 451 218 402 246 368 264 322 289 296 312 250 337 204 368 166 390 143 413 145 432 158 451 190 438 185 422 173 401 174 383 196 362 225 342 253 322 281 302 318 282 343 259 389 238 425 223 457Z" fill="url(#snowFill)"/>
-      <path d="M335 204 368 166 390 143 413 145 432 158 451 190 430 183 407 169 390 176 372 198 352 227Z" fill="#fffdf7"/>
-      <path d="M193 451 218 402 246 368 264 322 289 296 312 250" fill="none" stroke="#fff" stroke-width="8" opacity=".55"/>
-
-      <g transform="translate(389 372)" stroke="#d8cbb1" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter" fill="none" opacity=".95">
-        <path d="M0 -80V80M-80 0H80M-56 -56 56 56M56 -56 -56 56"/>
-        <path d="M0 -80 -19 -57M0 -80 19 -57M0 80 -19 57M0 80 19 57M-80 0 -57 -19M-80 0 -57 19M80 0 57 -19M80 0 57 19"/>
-        <path d="M-25 -25 -5 -5M25 -25 5 -5M-25 25 -5 5M25 25 5 5" stroke-width="8"/>
-      </g>
-
-      <g class="ribbon-main" fill="none" stroke="url(#ribbonFill)" stroke-width="34" stroke-linecap="round">
-        <path d="M230 560C323 490 459 478 551 426 627 383 649 325 598 303 557 285 512 299 473 321"/>
-        <path d="M480 620C429 560 443 519 493 488 552 451 638 453 650 513 661 568 615 601 568 630"/>
-      </g>
-      <g fill="none" stroke="#ef3438" stroke-width="4" opacity=".65">
-        <path d="M231 548C324 478 459 466 551 414 627 371 649 313 598 291"/>
-        <path d="M483 606C432 546 446 505 496 474"/>
-      </g>
-
-      <g stroke="#35431c" stroke-linecap="round" fill="none">
-        <path d="M68 628Q290 540 625 593" stroke-width="9"/>
-        <path d="M143 601Q238 553 333 565M212 586Q317 533 419 555M325 574Q440 541 547 569M423 566Q515 544 601 570" stroke-width="5"/>
-        <path d="M111 611l-29 -31m44 24 -20 -42m44 32 -9 -43m35 36 2 -45m27 40 14 -46m12 41 25 -43m10 39 34 -40m3 39 39 -33m0 33 44 -26m-284 55 -34 9m74 -31 -38 17m83 -34 -43 21m95 -31 -47 23m103 -27 -50 24m97 -23 -45 21m87 -12 -42 14" stroke-width="3"/>
-        <path d="M158 604l-13 -50m52 35 -1 -48m50 35 15 -47m53 36 25 -44m48 42 34 -39m45 41 42 -27m42 38 44 -20" stroke-width="3"/>
-      </g>
-      <g stroke="#59632b" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".95">
-        <path d="M82 597l-24 -23m41 24 -12 -33m37 28 -3 -36m36 30 9 -39m28 39 18 -38m14 42 28 -39m10 36 36 -35m11 35 38 -32m8 34 41 -27m7 33 43 -23m5 33 44 -18m-322 4 -29 18m76 -30 -35 25m86 -37 -40 28m93 -35 -42 29m98 -33 -43 28m94 -27 -39 24"/>
-      </g>
-    </svg>
   </div>
 </section>
 
@@ -244,6 +268,22 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   });
 });
+</script>
+
+<script>
+(() => {
+ const btn=document.querySelector('.mobile-menu-btn');
+ const menu=document.querySelector('.mobile-menu-panel');
+ if(!btn||!menu)return;
+ btn.addEventListener('click',()=>{
+  const opening=menu.hasAttribute('hidden');
+  if(opening)menu.removeAttribute('hidden');else menu.setAttribute('hidden','');
+  btn.setAttribute('aria-expanded',String(opening));
+ });
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  menu.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');
+ }));
+})();
 </script>
 </body>
 </html>
