@@ -132,23 +132,158 @@ footer{padding:27px 6vw;background:var(--acid);display:flex;justify-content:spac
  .mobile-menu-panel{top:10%;right:3%;min-width:54%;max-width:72%}
 }
 
+
+/* Vector-first hero: all typography, controls, icons and graphic layout are SVG. */
+.hero-vector{display:block!important;position:relative!important;width:100%;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;grid-template-columns:none!important;align-items:initial!important;gap:0!important;overflow:hidden!important;background:#c8f63a}
+.hero-vector-svg,.hero-vector-desktop,.hero-vector-mobile{display:block;width:100%;height:auto}
+.hero-vector-mobile{display:none}
+.hero-vector a{cursor:pointer}
+.hero-vector a text{transition:opacity .2s ease}
+.hero-vector a:hover text{opacity:.76}
+.hero-vector .hero-hotspot-menu{display:none}
+@media(max-width:700px){
+  .hero-vector-desktop{display:none}
+  .hero-vector-mobile{display:block}
+  .hero-vector .hero-hotspot-menu{display:block;left:86%;top:2.4%;width:10%;height:7%;background:transparent;border:0}
+  .hero-vector .mobile-menu-panel{top:10%;right:3%;min-width:54%;max-width:72%}
+}
+
 </style>
 </head>
 <body>
 <main>
-<section class="hero slide reference-hero-raster" id="top" aria-label="Бесплатное обучение профессии бизнес-ассистент">
-  <picture class="reference-picture">
-    <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
-    <img class="reference-image" src="assets/hero-desktop.webp" width="700" height="394" alt="Бесплатное обучение профессии бизнес-ассистент. Твоя точка в новой реальности." fetchpriority="high" decoding="async">
-  </picture>
-  <a class="hero-hotspot hero-brand-hotspot" href="#top" aria-label="На главную"></a>
-  <a class="hero-hotspot hero-hotspot-about" href="#about" aria-label="О программе"></a>
-  <a class="hero-hotspot hero-hotspot-format" href="#format" aria-label="Формат обучения"></a>
-  <a class="hero-hotspot hero-hotspot-audience" href="#motivation" aria-label="Для кого обучение"></a>
-  <a class="hero-hotspot hero-hotspot-program" href="#lessons" aria-label="Программа обучения"></a>
-  <a class="hero-hotspot hero-hotspot-free" href="#lessons" aria-label="Бесплатный доступ"></a>
-  <a class="hero-hotspot hero-hotspot-cta" href="#lessons" aria-label="Записаться бесплатно"></a>
-  <a class="hero-hotspot hero-hotspot-watch" href="#format" aria-label="Одна минута о программе"></a>
+<section class="hero slide hero-vector" id="top" aria-label="Бесплатное обучение профессии бизнес-ассистент">
+  <svg class="hero-vector-desktop" viewBox="0 0 1672 941" role="img" aria-labelledby="desktopHeroTitle desktopHeroDesc" xmlns="http://www.w3.org/2000/svg">
+    <title id="desktopHeroTitle">ПОХЬЯ. Школа ассистентов</title>
+    <desc id="desktopHeroDesc">Бесплатное обучение профессии бизнес-ассистент. Твоя точка в новой реальности.</desc>
+    <defs>
+      <linearGradient id="desktopAcid" x1="0" y1="0" x2="0.13" y2="1">
+        <stop offset="0" stop-color="#c7f43a"/>
+        <stop offset=".52" stop-color="#ccf83b"/>
+        <stop offset="1" stop-color="#c4f332"/>
+      </linearGradient>
+      <clipPath id="desktopPhotoClip"><rect x="730" y="95" width="942" height="846"/></clipPath>
+    </defs>
+    <rect width="1672" height="941" fill="url(#desktopAcid)"/>
+    <image href="assets/hero-reference.webp" x="0" y="0" width="1672" height="941" preserveAspectRatio="none" clip-path="url(#desktopPhotoClip)"/>
+
+    <g fill="#090909" font-family="Manrope,Arial,sans-serif">
+      <text x="80" y="70" font-size="29" font-weight="600" letter-spacing="11">ПОХЬЯ</text>
+      <path d="M276 39V78" stroke="#111" stroke-width="1" opacity=".55"/>
+      <text x="312" y="65" font-size="17" font-weight="700" letter-spacing="8.5">ШКОЛА АССИСТЕНТОВ</text>
+
+      <a href="#about" aria-label="О программе"><text x="832" y="64" font-size="17" font-weight="600">О программе</text></a>
+      <a href="#format" aria-label="Формат"><text x="975" y="64" font-size="17" font-weight="600">Формат</text></a>
+      <a href="#motivation" aria-label="Для кого"><text x="1076" y="64" font-size="17" font-weight="600">Для кого</text></a>
+      <a href="#lessons" aria-label="Программа"><text x="1186" y="64" font-size="17" font-weight="600">Программа</text></a>
+      <a href="#lessons" aria-label="Бесплатный доступ">
+        <rect x="1335" y="29" width="242" height="52" rx="26" fill="none" stroke="#080808" stroke-width="2.3"/>
+        <text x="1370" y="62" font-size="17" font-weight="700">Бесплатный доступ</text>
+        <path d="M1544 56l10-10m-10 0h10v10" fill="none" stroke="#080808" stroke-width="2"/>
+      </a>
+
+      <text x="96" y="181" font-size="22" font-weight="800" letter-spacing="8.5">БЕСПЛАТНОЕ ОБУЧЕНИЕ</text>
+    </g>
+
+    <g fill="#080808" font-family="'Playfair Display',Georgia,serif" font-size="99" font-weight="500" letter-spacing="-2.6">
+      <text x="96" y="300">ПРОФЕССИЯ</text>
+      <text x="96" y="394">БИЗНЕС-</text>
+      <text x="96" y="488">АССИСТЕНТ</text>
+    </g>
+
+    <path d="M128 523L96 602" stroke="#a40008" stroke-width="8" fill="none"/>
+    <g fill="#080808" font-family="Manrope,Arial,sans-serif" font-size="24" font-weight="800" letter-spacing="7.5">
+      <text x="166" y="553">ТВОЯ ТОЧКА В НОВОЙ</text>
+      <text x="166" y="590">РЕАЛЬНОСТИ</text>
+    </g>
+
+    <a href="#lessons" aria-label="Записаться бесплатно">
+      <rect x="82" y="655" width="430" height="78" rx="39" fill="#080808"/>
+      <text x="144" y="704" fill="#fff" font-family="Manrope,Arial,sans-serif" font-size="24" font-weight="600">Записаться бесплатно</text>
+      <path d="M444 694h24m-10-10 10 10-10 10" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </a>
+    <a href="#format" aria-label="Одна минута о программе">
+      <circle cx="584" cy="694" r="31" fill="none" stroke="#080808" stroke-width="2.3"/>
+      <path d="M577 681l19 13-19 13z" fill="#080808"/>
+      <g fill="#080808" font-family="Manrope,Arial,sans-serif" font-size="18" font-weight="800">
+        <text x="642" y="685">1 минута</text>
+        <text x="642" y="711">о программе</text>
+      </g>
+    </a>
+
+    <g fill="none" stroke="#080808" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M92 802h39v26H92zM85 834h53"/>
+      <path d="M315 808h35v28h-35zM309 816h47v-9h-47zM333 808c-18 0-23-18-11-18 9 0 13 12 11 18zm0 0c18 0 23-18 11-18-9 0-13 12-11 18zM333 808v28"/>
+      <path d="M611 800l-15 24h15l-6 28 24-36h-16l7-16z"/>
+    </g>
+    <g fill="#080808" font-family="Manrope,Arial,sans-serif" font-size="16" font-weight="700">
+      <text x="150" y="818">Онлайн-</text><text x="150" y="842">формат</text>
+      <text x="369" y="818">Практика</text><text x="369" y="842">на реальных задачах</text>
+      <text x="653" y="818">Старт</text><text x="653" y="842">без опыта</text>
+    </g>
+    <path d="M263 797v50M562 797v50" stroke="#080808" stroke-width="1.3" opacity=".42"/>
+  </svg>
+
+  <svg class="hero-vector-mobile" viewBox="0 0 1254 1254" role="img" aria-labelledby="mobileHeroTitle mobileHeroDesc" xmlns="http://www.w3.org/2000/svg">
+    <title id="mobileHeroTitle">ПОХЬЯ. Школа ассистентов</title>
+    <desc id="mobileHeroDesc">Бесплатное обучение профессии бизнес-ассистент. Твоя точка в новой реальности.</desc>
+    <defs>
+      <linearGradient id="mobileAcid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d2fa43"/>
+        <stop offset=".56" stop-color="#d0f83d"/>
+        <stop offset="1" stop-color="#ccf53a"/>
+      </linearGradient>
+      <clipPath id="mobilePhotoClip"><rect x="690" y="135" width="564" height="760"/></clipPath>
+    </defs>
+    <rect width="1254" height="1254" fill="url(#mobileAcid)"/>
+    <g clip-path="url(#mobilePhotoClip)">
+      <image href="assets/hero-reference.webp" x="-120" y="15" width="1672" height="941" preserveAspectRatio="none"/>
+    </g>
+
+    <g fill="#080808" font-family="Manrope,Arial,sans-serif">
+      <text x="80" y="79" font-size="46" font-weight="700" letter-spacing="11">ПОХЬЯ</text>
+      <path d="M349 41V84" stroke="#111" stroke-width="2"/>
+      <text x="390" y="76" font-size="29" font-weight="800" letter-spacing="5.5">ШКОЛА АССИСТЕНТОВ</text>
+      <path d="M1103 46h63M1103 68h63M1103 90h63" stroke="#080808" stroke-width="6" stroke-linecap="round"/>
+      <text x="83" y="205" font-size="31" font-weight="800" letter-spacing="6.8">БЕСПЛАТНОЕ ОБУЧЕНИЕ</text>
+    </g>
+
+    <g fill="#080808" font-family="'Playfair Display',Georgia,serif" font-size="106" font-weight="500" letter-spacing="-2.4">
+      <text x="82" y="329">ПРОФЕССИЯ</text>
+      <text x="82" y="430">БИЗНЕС-</text>
+      <text x="82" y="531">АССИСТЕНТ</text>
+    </g>
+
+    <path d="M128 565L96 659" stroke="#a40008" stroke-width="9" fill="none"/>
+    <g fill="#080808" font-family="Manrope,Arial,sans-serif" font-size="32" font-weight="800" letter-spacing="7.5">
+      <text x="176" y="606">ТВОЯ ТОЧКА</text>
+      <text x="176" y="651">В НОВОЙ РЕАЛЬНОСТИ</text>
+    </g>
+
+    <a href="#lessons" aria-label="Записаться бесплатно">
+      <rect x="80" y="720" width="644" height="110" rx="55" fill="#080808"/>
+      <text x="174" y="788" fill="#fff" font-family="Manrope,Arial,sans-serif" font-size="40" font-weight="600">Записаться бесплатно</text>
+      <path d="M612 775h32m-13-13 13 13-13 13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </a>
+    <a href="#format" aria-label="Одна минута о программе">
+      <circle cx="135" cy="901" r="51" fill="none" stroke="#080808" stroke-width="3.5"/>
+      <path d="M121 876l36 25-36 25z" fill="#080808"/>
+      <text x="228" y="914" fill="#080808" font-family="Manrope,Arial,sans-serif" font-size="35" font-weight="800">1 минута о программе</text>
+    </a>
+
+    <g fill="none" stroke="#080808" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M199 1010h66v43h-66zM190 1060h84"/>
+      <path d="M612 1016h41v39h-41zM605 1026h55v-11h-55zM633 1015c-21 0-25-24-11-24 10 0 14 15 11 24zm0 0c21 0 25-24 11-24-10 0-14 15-11 24zM633 1015v40"/>
+      <path d="M1009 993l-23 42h24l-10 37 39-59h-26l9-20z"/>
+    </g>
+    <g fill="#080808" font-family="Manrope,Arial,sans-serif" font-size="30" font-weight="800">
+      <text x="164" y="1111">Онлайн-</text><text x="164" y="1150">формат</text>
+      <text x="545" y="1098">Практика</text><text x="521" y="1137">на реальных</text><text x="555" y="1176">задачах</text>
+      <text x="961" y="1111">Старт</text><text x="933" y="1150">без опыта</text>
+    </g>
+    <path d="M423 1024v160M826 1024v160" stroke="#080808" stroke-width="1.8" opacity=".5"/>
+  </svg>
+
   <button class="hero-hotspot hero-hotspot-menu" type="button" aria-label="Открыть меню" aria-expanded="false"></button>
   <nav class="mobile-menu-panel" aria-label="Мобильная навигация" hidden>
     <a href="#about">О программе</a>
