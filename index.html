@@ -52,7 +52,7 @@ button{font:inherit}
 @keyframes disc-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes ribbon-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(5px) rotate(1deg)}}
 .section{padding:clamp(76px,9vw,125px) max(6vw,24px)}
-.intro{min-height:78svh;display:grid;grid-template-columns:1fr .75fr;gap:8vw;align-items:end;background:var(--acid)}
+.intro{min-height:78svh;display:grid;grid-template-columns:1fr .75fr;gap:8vw;align-items:end;background:var(--cream);color:var(--ink)}
 .section-kicker{font-size:12px;letter-spacing:.38em;font-weight:800}
 .heading{font:500 clamp(42px,5.2vw,76px)/.98 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.04em;margin:20px 0 0}
 .intro-copy{font-size:16px;line-height:1.8;max-width:490px;margin:0 0 8px}
@@ -158,19 +158,21 @@ footer{padding:27px 6vw;background:var(--acid);display:flex;justify-content:spac
     <desc id="desktopHeroDesc">Бесплатное обучение профессии бизнес-ассистент. Твоя точка в новой реальности.</desc>
     <defs>
       <linearGradient id="desktopAcid" x1="0" y1="0" x2="0.13" y2="1">
-        <stop offset="0" stop-color="#c7f43a"/>
-        <stop offset=".52" stop-color="#ccf83b"/>
-        <stop offset="1" stop-color="#c4f332"/>
+        <stop offset="0" stop-color="#c4fa2d"/>
+        <stop offset=".52" stop-color="#c6fb30"/>
+        <stop offset="1" stop-color="#c4fa31"/>
       </linearGradient>
       <clipPath id="desktopPhotoClip"><rect x="730" y="95" width="942" height="846"/></clipPath>
     </defs>
     <rect width="1672" height="941" fill="url(#desktopAcid)"/>
     <image href="assets/hero-reference.webp" x="0" y="0" width="1672" height="941" preserveAspectRatio="none" clip-path="url(#desktopPhotoClip)"/>
 
-    <g fill="#090909" font-family="Manrope,Arial,sans-serif">
+    <g id="brand-logo" fill="#080808" font-family="Manrope,Arial,sans-serif">
       <text x="80" y="70" font-size="29" font-weight="600" letter-spacing="11">ПОХЬЯ</text>
-      <path d="M276 39V78" stroke="#111" stroke-width="1" opacity=".55"/>
+      <path d="M276 39V78" stroke="#080808" stroke-width="1" opacity=".55"/>
       <text x="312" y="65" font-size="17" font-weight="700" letter-spacing="8.5">ШКОЛА АССИСТЕНТОВ</text>
+    </g>
+    <g fill="#080808" font-family="Manrope,Arial,sans-serif">
 
       <a href="#about" aria-label="О программе"><text x="832" y="64" font-size="17" font-weight="600">О программе</text></a>
       <a href="#format" aria-label="Формат"><text x="975" y="64" font-size="17" font-weight="600">Формат</text></a>
@@ -229,9 +231,9 @@ footer{padding:27px 6vw;background:var(--acid);display:flex;justify-content:spac
     <desc id="mobileHeroDesc">Бесплатное обучение профессии бизнес-ассистент. Твоя точка в новой реальности.</desc>
     <defs>
       <linearGradient id="mobileAcid" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#d2fa43"/>
-        <stop offset=".56" stop-color="#d0f83d"/>
-        <stop offset="1" stop-color="#ccf53a"/>
+        <stop offset="0" stop-color="#cffb3f"/>
+        <stop offset=".56" stop-color="#cffb3f"/>
+        <stop offset="1" stop-color="#cffb3f"/>
       </linearGradient>
       <clipPath id="mobilePhotoClip"><rect x="690" y="135" width="564" height="760"/></clipPath>
     </defs>
