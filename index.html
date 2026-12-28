@@ -45,7 +45,7 @@
     button{font:inherit}
     button,a{-webkit-tap-highlight-color:transparent}
     a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-    .screen{position:relative;isolation:isolate;min-height:100dvh;scroll-margin-top:0}
+    .screen{position:relative;isolation:isolate;min-height:100svh;min-height:100dvh;scroll-margin-top:0}
     .container{width:min(100% - var(--gutter)*2,var(--max));margin-inline:auto}
     .eyebrow,.section-kicker{
       margin:0;
@@ -398,7 +398,7 @@
       .screen{min-height:100dvh}
       .hero{min-height:100svh;min-height:100dvh}
       .hero-shell{
-        min-height:100dvh;min-height:100svh;
+        min-height:100svh;min-height:100dvh;
         padding: max(17px,env(safe-area-inset-top)) var(--gutter) max(22px,env(safe-area-inset-bottom));
       }
       .topbar{min-height:46px;gap:12px}
