@@ -1,31 +1,248 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ПОХЬЯ — Школа ассистентов</title>
 <meta name="description" content="Бесплатное обучение профессии бизнес-ассистента. Три урока.">
+<meta name="theme-color" content="#c8ff16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600&display=swap');
-:root{--acid:#c8ff16;--ink:#080808;--red:#a00008;--cream:#f4f0e5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--acid);color:var(--ink);font-family:Manrope,Arial,sans-serif}
-a{color:inherit;text-decoration:none}.hero{position:relative;width:100%;line-height:0}.hero img{display:block;width:100%;height:auto}
-.hotspot{position:absolute;display:block;line-height:normal}.nav-about{left:49.5%;top:4.7%;width:9%;height:5.7%}.nav-format{left:58.7%;top:4.7%;width:5.7%;height:5.7%}.nav-who{left:64.5%;top:4.7%;width:6.5%;height:5.7%}.nav-program{left:71.2%;top:4.7%;width:7.8%;height:5.7%}.nav-cta{left:80.8%;top:3%;width:15%;height:6%}.main-cta{left:4.8%;top:69.8%;width:26.3%;height:8.5%}.video-cta{left:33.4%;top:70.5%;width:15%;height:8%}
-section{padding:100px max(6vw,24px)}.intro{display:grid;grid-template-columns:1fr .75fr;gap:8vw;align-items:end}.eyebrow{font-size:12px;letter-spacing:.38em;font-weight:800}.heading{font:500 clamp(42px,5.4vw,76px)/.98 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.04em;margin:20px 0 0}.intro p,.format p{font-size:16px;line-height:1.75;max-width:470px}.lessons{background:var(--ink);color:var(--cream)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}.section-head p{max-width:340px;line-height:1.7;font-size:14px;color:#c9c4b8}.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lesson{border:1px solid #ffffff3b;padding:28px;min-height:350px;display:flex;flex-direction:column;position:relative}.number{font-size:12px;letter-spacing:.25em;color:var(--acid)}.lesson h3{font:500 clamp(27px,3vw,40px)/1.06 "Playfair Display",Georgia,serif;text-transform:uppercase;margin:58px 0 14px}.lesson p{font-size:14px;line-height:1.65;color:#c9c4b8;margin:0 0 28px}.links{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}.links a{border:1px solid var(--cream);border-radius:40px;padding:12px 15px;font-size:12px;font-weight:700}.links a:hover{background:var(--acid);border-color:var(--acid);color:var(--ink)}.format{background:var(--acid);display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}.symbol{width:min(30vw,340px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;color:var(--cream);font:110px Georgia,serif;margin:auto}.format .heading{max-width:600px}.final{background:var(--red);color:white;text-align:center;padding:95px 24px}.final .heading{max-width:850px;margin:20px auto}.final p{max-width:540px;line-height:1.7;margin:24px auto 30px}.button{display:inline-block;background:var(--acid);color:var(--ink);border-radius:50px;padding:18px 30px;font-weight:700}footer{padding:26px 6vw;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em}
-@media(max-width:760px){.hero img{width:100%;min-height:0}.hotspot{display:none}.main-cta{display:block;left:5%;top:70%;width:27%;height:9%}.intro,.format{grid-template-columns:1fr;gap:30px}.section-head{display:block}.section-head p{margin-top:20px}.lesson-grid{grid-template-columns:1fr}.lesson{min-height:280px}.lesson h3{margin-top:38px}.symbol{width:220px;font-size:75px}section{padding:70px 22px}footer{flex-direction:column;gap:10px}}
-</style></head>
+:root{--acid:#c8ff16;--ink:#080808;--red:#a00008;--cream:#f4f0e5;--muted:#c9c4b8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:0}
+body{margin:0;background:var(--acid);color:var(--ink);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.site-header{position:absolute;z-index:20;top:0;left:0;width:100%;padding:28px 4.8vw;display:flex;align-items:center;justify-content:space-between;gap:26px}
+.brand{display:flex;align-items:center;gap:25px;white-space:nowrap}
+.logo{font-size:clamp(20px,2vw,29px);font-weight:600;letter-spacing:.38em}
+.brand-divider{height:34px;width:1px;background:#111;opacity:.45}
+.brand-sub{font-size:14px;letter-spacing:.42em;font-weight:600}
+.main-nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);font-size:14px;font-weight:600}
+.main-nav a:not(.nav-pill){position:relative}
+.main-nav a:not(.nav-pill):after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:currentColor;transition:right .28s ease}
+.main-nav a:not(.nav-pill):hover:after{right:0}
+.nav-pill{border:1.5px solid;border-radius:40px;padding:13px 24px;white-space:nowrap;transition:background .25s,color .25s}
+.nav-pill:hover{background:var(--ink);color:var(--acid)}
+.slide{position:relative;scroll-snap-align:start;scroll-snap-stop:normal;isolation:isolate}
+.hero{min-height:100svh;padding:125px 5vw 42px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(380px,.98fr);align-items:center;gap:2vw;overflow:hidden}
+.hero-copy{position:relative;z-index:2;max-width:760px;padding-top:12px}
+.eyebrow{font-size:clamp(10px,.95vw,14px);letter-spacing:.42em;font-weight:800}
+.hero h1{font:500 clamp(54px,6.1vw,100px)/.91 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.055em;margin:28px 0 0;max-width:760px}
+.hero-tagline{display:flex;align-items:center;gap:26px;margin:31px 0 36px}
+.slash{font-family:Georgia,serif;color:var(--red);font-size:82px;font-style:italic;line-height:.7}
+.hero-tagline p{font-size:clamp(15px,1.3vw,20px);letter-spacing:.26em;line-height:1.45;font-weight:700;margin:0;max-width:460px;text-transform:uppercase}
+.hero-actions{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
+.primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:28px;background:var(--ink);color:#fff;border-radius:50px;padding:21px 31px;font-size:17px;font-weight:600;transition:transform .28s ease,background .28s ease,box-shadow .28s ease}
+.primary-btn:hover{transform:translateY(-4px);background:#292929;box-shadow:0 12px 26px #0002}
+.watch-link{display:flex;align-items:center;gap:15px;font-size:14px;font-weight:700;line-height:1.4}
+.play-ring{width:58px;height:58px;border:1.5px solid;border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s,transform .25s}
+.watch-link:hover .play-ring{background:var(--ink);color:var(--acid);transform:scale(1.07)}
+.features{display:flex;gap:24px;align-items:center;margin-top:55px}
+.feature{display:flex;align-items:center;gap:13px;font-size:13px;font-weight:700;line-height:1.35}
+.feature-icon{font-size:28px;line-height:1}
+.feature+.feature{border-left:1px solid #1115;padding-left:25px}
+.hero-art{width:100%;max-width:720px;justify-self:center;align-self:center;overflow:visible}
+.hero-art svg{display:block;width:100%;height:auto;overflow:visible}
+.red-disc{transform-origin:50% 50%;animation:disc-drift 12s ease-in-out infinite}
+.ribbon-main{transform-origin:50% 50%;animation:ribbon-float 7s ease-in-out infinite}
+@keyframes disc-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes ribbon-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(5px) rotate(1deg)}}
+.section{padding:clamp(76px,9vw,125px) max(6vw,24px)}
+.intro{min-height:78svh;display:grid;grid-template-columns:1fr .75fr;gap:8vw;align-items:end;background:var(--acid)}
+.section-kicker{font-size:12px;letter-spacing:.38em;font-weight:800}
+.heading{font:500 clamp(42px,5.2vw,76px)/.98 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.04em;margin:20px 0 0}
+.intro-copy{font-size:16px;line-height:1.8;max-width:490px;margin:0 0 8px}
+.format{min-height:82svh;background:var(--acid);display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.format-copy p{font-size:16px;line-height:1.8;max-width:490px}
+.symbol-disc{width:min(30vw,340px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;color:var(--cream);margin:auto;position:relative}
+.symbol-disc svg{width:56%;height:auto}
+.lessons{background:var(--ink);color:var(--cream);min-height:92svh;padding-top:clamp(74px,8vw,108px);padding-bottom:clamp(74px,8vw,108px)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+.section-head p{max-width:350px;line-height:1.75;font-size:14px;color:var(--muted);margin:0}
+.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lesson{border:1px solid #ffffff3b;padding:28px;min-height:360px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .35s ease,border-color .35s ease,background .35s ease}
+.lesson:before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,#ffffff0b,transparent 45%);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.lesson:hover{transform:translateY(-7px);border-color:var(--acid);background:#111}
+.lesson:hover:before{opacity:1}
+.lesson-number{font-size:12px;letter-spacing:.25em;color:var(--acid)}
+.lesson h3{font:500 clamp(27px,2.9vw,40px)/1.06 "Playfair Display",Georgia,serif;text-transform:uppercase;margin:58px 0 15px;position:relative}
+.lesson p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 26px;position:relative}
+.lesson-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;position:relative}
+.lesson-links a{border:1px solid var(--cream);border-radius:40px;padding:12px 15px;font-size:12px;font-weight:700;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.lesson-links a:hover{background:var(--acid);border-color:var(--acid);color:var(--ink);transform:translateY(-2px)}
+.motivation{min-height:88svh;background:var(--red);color:white;display:grid;place-items:center;text-align:center;padding:100px 24px;overflow:hidden}
+.motivation:before,.motivation:after{content:"";position:absolute;border:1px solid #ffffff30;border-radius:50%;width:min(70vw,850px);aspect-ratio:1;z-index:-1}
+.motivation:after{width:min(54vw,650px);border-color:#ffffff20}
+.motivation-inner{max-width:980px}
+.motivation .section-kicker{color:#f5d6d6}
+.motivation h2{font:500 clamp(44px,6.5vw,92px)/.98 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.045em;margin:26px auto}
+.motivation p{max-width:620px;margin:0 auto 34px;font-size:16px;line-height:1.8;color:#f5dddd}
+.motivation .primary-btn{background:var(--acid);color:var(--ink)}
+.motivation .primary-btn:hover{background:#d8ff58}
+footer{padding:27px 6vw;background:var(--acid);display:flex;justify-content:space-between;gap:18px;font-size:11px;letter-spacing:.18em}
+.slide-progress{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:13px}
+.slide-progress a{width:9px;height:9px;border:1px solid var(--ink);border-radius:50%;background:transparent;display:block;position:relative;transition:transform .25s,background .25s}
+.slide-progress a[aria-current="true"]{background:var(--ink);transform:scale(1.45)}
+.slide-progress a span{position:absolute;right:19px;top:50%;transform:translateY(-50%);background:var(--ink);color:white;padding:5px 8px;border-radius:3px;font-size:10px;letter-spacing:.06em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.slide-progress a:hover span,.slide-progress a:focus-visible span{opacity:1}
+.reveal{opacity:1;transform:none}
+.js-ready .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.js-ready .reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:980px){.site-header{padding:24px 4vw}.main-nav{gap:15px;font-size:12px}.brand-sub{font-size:11px;letter-spacing:.28em}.hero{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr);padding-left:4vw;padding-right:4vw}.hero h1{font-size:clamp(56px,7vw,78px)}.features{gap:14px}.feature{font-size:11px}.feature+.feature{padding-left:15px}.lesson{padding:22px;min-height:380px}.lesson-links a{padding:11px 12px}}
+@media(max-width:700px){html{scroll-snap-type:y proximity}.site-header{position:absolute;padding:20px 18px}.logo{font-size:19px;letter-spacing:.3em}.brand{gap:13px}.brand-divider{height:27px}.brand-sub{display:none}.main-nav{gap:0}.main-nav a:not(.nav-pill){display:none}.nav-pill{font-size:11px;padding:10px 14px}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:95px 22px 34px;gap:0}.hero-copy{padding:0}.eyebrow{font-size:10px;letter-spacing:.32em}.hero h1{font-size:clamp(47px,12.5vw,72px);line-height:.94;margin-top:20px}.hero-tagline{gap:14px;margin:20px 0 24px}.slash{font-size:60px}.hero-tagline p{font-size:12px;letter-spacing:.17em}.hero-actions{gap:18px}.primary-btn{padding:17px 20px;font-size:14px;gap:17px}.play-ring{width:46px;height:46px}.watch-link{font-size:11px;gap:10px}.hero-art{width:min(100%,420px);height:auto;margin:-2px auto 0;max-height:34svh;overflow:visible}.hero-art svg{max-height:34svh}.features{margin-top:auto;padding-top:18px;gap:9px;justify-content:space-between}.feature{gap:6px;font-size:9px}.feature-icon{font-size:21px}.feature+.feature{padding-left:9px}.section{padding:72px 22px}.intro,.format{min-height:auto;grid-template-columns:1fr;gap:26px}.intro-copy,.format-copy p{font-size:15px}.heading{font-size:clamp(39px,10vw,58px)}.symbol-disc{width:190px;grid-row:1}.lessons{min-height:auto}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:19px}.lesson-grid{grid-template-columns:1fr}.lesson{min-height:280px;padding:24px}.lesson h3{margin-top:38px;font-size:34px}.lesson p{font-size:13px}.motivation{min-height:76svh;padding:80px 23px}.motivation h2{font-size:clamp(42px,11vw,62px)}.motivation p{font-size:14px}.slide-progress{right:9px;gap:11px}.slide-progress a{width:7px;height:7px}footer{padding:23px 22px;flex-direction:column;font-size:10px;gap:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-ready .reveal{opacity:1;transform:none}}
+</style>
+</head>
 <body>
-<header class="hero" aria-label="ПОХЬЯ — бесплатное обучение профессии бизнес-ассистент">
-<img src="assets/hero-reference.webp" alt="Бесплатное обучение. Профессия бизнес-ассистент. Новая роль для свободной жизни.">
-<a class="hotspot nav-about" href="#about" aria-label="О программе"></a><a class="hotspot nav-format" href="#format" aria-label="Формат"></a><a class="hotspot nav-who" href="#who" aria-label="Для кого"></a><a class="hotspot nav-program" href="#lessons" aria-label="Программа"></a><a class="hotspot nav-cta" href="#lessons" aria-label="Бесплатный доступ"></a><a class="hotspot main-cta" href="#lessons" aria-label="Записаться бесплатно"></a><a class="hotspot video-cta" href="#lessons" aria-label="Посмотреть программу"></a>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="ПОХЬЯ, на главную">
+    <span class="logo">ПОХЬЯ</span><span class="brand-divider"></span><span class="brand-sub">ШКОЛА АССИСТЕНТОВ</span>
+  </a>
+  <nav class="main-nav" aria-label="Главная навигация">
+    <a href="#about">О программе</a><a href="#format">Формат</a><a href="#who">Для кого</a><a href="#lessons">Программа</a>
+    <a class="nav-pill" href="#lessons">Бесплатный доступ&nbsp; ↗</a>
+  </nav>
 </header>
-<section class="intro" id="about"><div><div class="eyebrow">О ПРОГРАММЕ</div><h2 class="heading">Новая роль.<br>Новые возможности.</h2></div><p>Бесплатное знакомство с профессией бизнес-ассистента. Разберись, чем занимается ассистент, какие навыки нужны и как сделать первые шаги в новой сфере.</p></section>
-<section class="lessons" id="lessons"><div class="section-head"><div><div class="eyebrow">БЕСПЛАТНОЕ ОБУЧЕНИЕ</div><h2 class="heading">Три урока.<br>Твой старт.</h2></div><p>Выбирай удобную платформу и проходи уроки в своём темпе. Для каждого урока доступны YouTube и Rutube.</p></div>
-<div class="lesson-grid">
-<article class="lesson"><span class="number">УРОК 01</span><h3>Кто такой бизнес-ассистент?</h3><p>Знакомство с профессией, задачами и ролью ассистента в работе предпринимателя.</p><div class="links"><a href="YOUTUBE_LINK_1" target="_blank" rel="noopener">YouTube ↗</a><a href="RUTUBE_LINK_1" target="_blank" rel="noopener">Rutube ↗</a></div></article>
-<article class="lesson"><span class="number">УРОК 02</span><h3>Навыки и инструменты</h3><p>Какие компетенции важны, какие сервисы использовать и как выстраивать рабочие процессы.</p><div class="links"><a href="YOUTUBE_LINK_2" target="_blank" rel="noopener">YouTube ↗</a><a href="RUTUBE_LINK_2" target="_blank" rel="noopener">Rutube ↗</a></div></article>
-<article class="lesson"><span class="number">УРОК 03</span><h3>Как войти в профессию</h3><p>Первые проекты, поиск возможностей и старт в профессии без предыдущего опыта.</p><div class="links"><a href="YOUTUBE_LINK_3" target="_blank" rel="noopener">YouTube ↗</a><a href="RUTUBE_LINK_3" target="_blank" rel="noopener">Rutube ↗</a></div></article>
-</div></section>
-<section class="format" id="format"><div class="symbol">✣</div><div><div class="eyebrow">ФОРМАТ ОБУЧЕНИЯ</div><h2 class="heading">Смотри там,<br>где удобно.</h2><p>Три видеоурока. Две площадки на выбор: YouTube и Rutube. Можно возвращаться к материалам и пересматривать их в удобное время.</p></div></section>
-<section class="final" id="who"><div class="eyebrow">ДЛЯ ТЕХ, КТО ХОЧЕТ БОЛЬШЕ</div><h2 class="heading">Познакомься с профессией бизнес-ассистента</h2><p>Начни с бесплатных уроков и узнай, может ли эта профессия стать твоей новой точкой роста.</p><a class="button" href="#lessons">Открыть три урока ↗</a></section>
+
+<nav class="slide-progress" aria-label="Навигация по слайдам">
+  <a href="#top" aria-label="Первый экран" aria-current="true"><span>Главная</span></a>
+  <a href="#about" aria-label="О программе"><span>О программе</span></a>
+  <a href="#format" aria-label="Формат"><span>Формат</span></a>
+  <a href="#who" aria-label="Для кого"><span>Для кого</span></a>
+  <a href="#lessons" aria-label="Уроки"><span>Уроки</span></a>
+  <a href="#motivation" aria-label="Мотивация"><span>Твой следующий шаг</span></a>
+</nav>
+
+<main>
+<section class="hero slide" id="top" aria-labelledby="hero-title">
+  <div class="hero-copy reveal">
+    <div class="eyebrow">БЕСПЛАТНОЕ ОБУЧЕНИЕ</div>
+    <h1 id="hero-title">ПРОФЕССИЯ<br>БИЗНЕС-<br>АССИСТЕНТ</h1>
+    <div class="hero-tagline"><span class="slash">╱</span><p>ТВОЯ ТОЧКА<br>В НОВОЙ РЕАЛЬНОСТИ</p></div>
+    <div class="hero-actions">
+      <a class="primary-btn" href="#lessons">Записаться бесплатно <span aria-hidden="true">→</span></a>
+      <a class="watch-link" href="#lessons"><span class="play-ring" aria-hidden="true">▶</span><span>3 урока<br>о программе</span></a>
+    </div>
+    <div class="features" aria-label="Особенности обучения">
+      <div class="feature"><span class="feature-icon" aria-hidden="true">▱</span><span>Онлайн-<br>формат</span></div>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">♧</span><span>Практика<br>на реальных задачах</span></div>
+      <div class="feature"><span class="feature-icon" aria-hidden="true">ϟ</span><span>Старт<br>без опыта</span></div>
+    </div>
+  </div>
+
+  <div class="hero-art reveal" aria-hidden="true">
+    <svg viewBox="0 0 700 700" role="img" aria-labelledby="art-title">
+      <title id="art-title">Камень со снежным символом, красный круг и лента среди еловых ветвей</title>
+      <defs>
+        <radialGradient id="stoneFill" cx="34%" cy="20%" r="86%"><stop offset="0" stop-color="#82755e"/><stop offset=".36" stop-color="#4c4334"/><stop offset=".78" stop-color="#211e19"/><stop offset="1" stop-color="#120f0c"/></radialGradient>
+        <linearGradient id="stoneFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a19378" stop-opacity=".65"/><stop offset=".42" stop-color="#29251e" stop-opacity="0"/><stop offset="1" stop-color="#080706" stop-opacity=".72"/></linearGradient>
+        <linearGradient id="snowFill" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#fffdf5"/><stop offset=".45" stop-color="#e9e4d7"/><stop offset="1" stop-color="#b8b2a4"/></linearGradient>
+        <linearGradient id="ribbonFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e1000b"/><stop offset=".45" stop-color="#a90008"/><stop offset="1" stop-color="#650006"/></linearGradient>
+        <filter id="stoneNoise"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="12"/><feColorMatrix values="1 0 0 0 0.1 0 1 0 0 0.08 0 0 1 0 0.04 0 0 0 .18 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+        <filter id="softShadow" x="-35%" y="-35%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+        <clipPath id="stoneClip"><path d="M190 592 211 421 266 298 340 177 390 130 445 158 490 230 536 386 573 592Z"/></clipPath>
+      </defs>
+
+      <ellipse cx="395" cy="602" rx="245" ry="38" fill="#43500d" opacity=".22" filter="url(#softShadow)"/>
+      <g class="red-disc"><circle cx="386" cy="290" r="245" fill="#a00008"/></g>
+      <path d="M190 592 211 421 266 298 340 177 390 130 445 158 490 230 536 386 573 592Z" fill="url(#stoneFill)" filter="url(#stoneNoise)"/>
+      <g clip-path="url(#stoneClip)" opacity=".55">
+        <path d="M390 130 335 336 283 592M445 158 423 363 490 592M269 303 358 285 536 386M209 432 350 392 565 470" fill="none" stroke="#a99b80" stroke-width="3" opacity=".22"/>
+        <path d="M390 130 445 158 490 230 536 386 573 592 452 592 413 392Z" fill="url(#stoneFace)"/>
+        <path d="M225 432 340 177 390 130 445 158 365 270Z" fill="#9a8b70" opacity=".18"/>
+      </g>
+      <path d="M190 592 211 421 266 298 340 177 390 130 445 158 490 230 536 386 573 592" fill="none" stroke="#14120f" stroke-width="5" opacity=".7"/>
+
+      <path d="M193 451 218 402 246 368 264 322 289 296 312 250 337 204 368 166 390 143 413 145 432 158 451 190 438 185 422 173 401 174 383 196 362 225 342 253 322 281 302 318 282 343 259 389 238 425 223 457Z" fill="url(#snowFill)"/>
+      <path d="M335 204 368 166 390 143 413 145 432 158 451 190 430 183 407 169 390 176 372 198 352 227Z" fill="#fffdf7"/>
+      <path d="M193 451 218 402 246 368 264 322 289 296 312 250" fill="none" stroke="#fff" stroke-width="8" opacity=".55"/>
+
+      <g transform="translate(389 372)" stroke="#d8cbb1" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter" fill="none" opacity=".95">
+        <path d="M0 -80V80M-80 0H80M-56 -56 56 56M56 -56 -56 56"/>
+        <path d="M0 -80 -19 -57M0 -80 19 -57M0 80 -19 57M0 80 19 57M-80 0 -57 -19M-80 0 -57 19M80 0 57 -19M80 0 57 19"/>
+        <path d="M-25 -25 -5 -5M25 -25 5 -5M-25 25 -5 5M25 25 5 5" stroke-width="8"/>
+      </g>
+
+      <g class="ribbon-main" fill="none" stroke="url(#ribbonFill)" stroke-width="34" stroke-linecap="round">
+        <path d="M230 560C323 490 459 478 551 426 627 383 649 325 598 303 557 285 512 299 473 321"/>
+        <path d="M480 620C429 560 443 519 493 488 552 451 638 453 650 513 661 568 615 601 568 630"/>
+      </g>
+      <g fill="none" stroke="#ef3438" stroke-width="4" opacity=".65">
+        <path d="M231 548C324 478 459 466 551 414 627 371 649 313 598 291"/>
+        <path d="M483 606C432 546 446 505 496 474"/>
+      </g>
+
+      <g stroke="#35431c" stroke-linecap="round" fill="none">
+        <path d="M68 628Q290 540 625 593" stroke-width="9"/>
+        <path d="M143 601Q238 553 333 565M212 586Q317 533 419 555M325 574Q440 541 547 569M423 566Q515 544 601 570" stroke-width="5"/>
+        <path d="M111 611l-29 -31m44 24 -20 -42m44 32 -9 -43m35 36 2 -45m27 40 14 -46m12 41 25 -43m10 39 34 -40m3 39 39 -33m0 33 44 -26m-284 55 -34 9m74 -31 -38 17m83 -34 -43 21m95 -31 -47 23m103 -27 -50 24m97 -23 -45 21m87 -12 -42 14" stroke-width="3"/>
+        <path d="M158 604l-13 -50m52 35 -1 -48m50 35 15 -47m53 36 25 -44m48 42 34 -39m45 41 42 -27m42 38 44 -20" stroke-width="3"/>
+      </g>
+      <g stroke="#59632b" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".95">
+        <path d="M82 597l-24 -23m41 24 -12 -33m37 28 -3 -36m36 30 9 -39m28 39 18 -38m14 42 28 -39m10 36 36 -35m11 35 38 -32m8 34 41 -27m7 33 43 -23m5 33 44 -18m-322 4 -29 18m76 -30 -35 25m86 -37 -40 28m93 -35 -42 29m98 -33 -43 28m94 -27 -39 24"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="intro section slide" id="about">
+  <div class="reveal"><div class="section-kicker">О ПРОГРАММЕ</div><h2 class="heading">Профессия, которая открывает новые возможности</h2></div>
+  <p class="intro-copy reveal">Бесплатное знакомство с профессией бизнес-ассистента. Разберись, чем занимается ассистент, какие навыки нужны и как сделать первые шаги в новой сфере.</p>
+</section>
+
+<section class="format section slide" id="format">
+  <div class="symbol-disc reveal" aria-hidden="true">
+    <svg viewBox="0 0 120 120" fill="none" stroke="#f4f0e5" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M60 10v100M10 60h100M25 25l70 70M95 25 25 95"/>
+      <path d="m60 10-12 15m12-15 12 15m-12 85-12-15m12 15 12-15M10 60l15-12M10 60l15 12m85-12-15-12m15 12-15 12"/>
+      <path d="m45 45 15 15 15-15M45 75l15-15 15 15"/>
+    </svg>
+  </div>
+  <div class="format-copy reveal"><div class="section-kicker">ФОРМАТ ОБУЧЕНИЯ</div><h2 class="heading">Смотри там,<br>где удобно.</h2><p>Три видеоурока. Две площадки на выбор: YouTube и Rutube. Можно возвращаться к материалам и пересматривать их в удобное время.</p></div>
+</section>
+
+<section class="motivation slide" id="who">
+  <div class="motivation-inner reveal"><div class="section-kicker">ДЛЯ ТЕХ, КТО ХОЧЕТ БОЛЬШЕ</div><h2>Тебе не нужно знать всё, чтобы начать.</h2><p>Новая профессия начинается не с идеального резюме и не с готового плана на пять лет. Она начинается с любопытства, одного решения и первого шага.</p><a class="primary-btn" href="#lessons">Сделать первый шаг <span aria-hidden="true">→</span></a></div>
+</section>
+
+<section class="lessons section slide" id="lessons">
+  <div class="section-head reveal"><div><div class="section-kicker">БЕСПЛАТНОЕ ОБУЧЕНИЕ</div><h2 class="heading">Три урока.<br>Твой старт.</h2></div><p>Выбирай удобную платформу и проходи уроки в своём темпе. Для каждого урока доступны YouTube и Rutube.</p></div>
+  <div class="lesson-grid">
+    <article class="lesson reveal"><span class="lesson-number">УРОК 01</span><h3>Кто такой бизнес-ассистент?</h3><p>Знакомство с профессией, задачами и ролью ассистента в работе предпринимателя.</p><div class="lesson-links"><a href="YOUTUBE_LINK_1" target="_blank" rel="noopener">YouTube ↗</a><a href="RUTUBE_LINK_1" target="_blank" rel="noopener">Rutube ↗</a></div></article>
+    <article class="lesson reveal"><span class="lesson-number">УРОК 02</span><h3>Навыки и инструменты</h3><p>Какие компетенции важны, какие сервисы использовать и как выстраивать рабочие процессы.</p><div class="lesson-links"><a href="YOUTUBE_LINK_2" target="_blank" rel="noopener">YouTube ↗</a><a href="RUTUBE_LINK_2" target="_blank" rel="noopener">Rutube ↗</a></div></article>
+    <article class="lesson reveal"><span class="lesson-number">УРОК 03</span><h3>Как войти в профессию</h3><p>Первые проекты, поиск возможностей и старт в профессии без опыта.</p><div class="lesson-links"><a href="YOUTUBE_LINK_3" target="_blank" rel="noopener">YouTube ↗</a><a href="RUTUBE_LINK_3" target="_blank" rel="noopener">Rutube ↗</a></div></article>
+  </div>
+</section>
+</main>
+
 <footer><span>ПОХЬЯ · ШКОЛА АССИСТЕНТОВ</span><span>БЕСПЛАТНОЕ ОБУЧЕНИЕ</span></footer>
-</body></html>
+<script>
+document.body.classList.add('js-ready');
+const slideLinks = [...document.querySelectorAll('.slide-progress a')];
+const slides = [...document.querySelectorAll('.slide')];
+const linkById = new Map(slideLinks.map(link => [link.getAttribute('href').slice(1), link]));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+    slideLinks.forEach(link => link.removeAttribute('aria-current'));
+    const active = linkById.get(entry.target.id);
+    if (active) active.setAttribute('aria-current','true');
+  });
+}, {threshold:0.22, rootMargin:'-8% 0px -8% 0px'});
+slides.forEach(slide => observer.observe(slide));
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', event => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
