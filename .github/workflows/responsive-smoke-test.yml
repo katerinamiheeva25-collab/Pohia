@@ -52,11 +52,18 @@ jobs:
             page.on('pageerror', e => pageErrors.push(e.message));
             await page.goto('http://127.0.0.1:8765/', {waitUntil:'domcontentloaded'});
             await page.locator('.hero').waitFor();
+            await page.locator('.hero-art img').waitFor();
+            await page.waitForFunction(() => { const img = document.querySelector('.hero-art img'); return img && img.complete && img.naturalWidth > 0; });
             await page.evaluate(() => document.fonts.ready);
             const metrics = await page.evaluate(() => {
               const hero = document.querySelector('.hero');
               const rect = hero.getBoundingClientRect();
               const menuButton = document.querySelector('.menu-toggle');
+              const art = document.querySelector('.hero-art img');
+              const tagline = document.querySelector('.hero-tagline');
+              const cta = document.querySelector('.hero-actions .button-primary');
+              const benefits = document.querySelector('.hero-benefits');
+              const gap = (a,b) => Math.round(b.getBoundingClientRect().top - a.getBoundingClientRect().bottom);
               const headings = [...document.querySelectorAll('h1,h2,h3')];
               const clippedHeadings = headings.filter(el => {
                 const r = el.getBoundingClientRect();
@@ -73,11 +80,16 @@ jobs:
                 heroHeight:Math.round(rect.height),
                 firstScreenCovered:rect.height >= innerHeight - 2,
                 mobileMenuAvailable:!!menuButton && getComputedStyle(menuButton).display !== 'none',
+                heroArtLoaded:!!art && art.complete && art.naturalWidth > 0,
+                heroArtNaturalSize:art ? [art.naturalWidth,art.naturalHeight] : null,
+                heroVerticalGaps:width <= 767 ? {titleToTagline:gap(document.querySelector('.hero-title'),tagline),taglineToArt:gap(tagline,document.querySelector('.hero-art')),artToButton:gap(document.querySelector('.hero-art'),cta),buttonToBenefits:gap(cta,benefits)} : null,
                 clippedHeadings
               };
             });
             if (metrics.documentWidth > width + 1 || metrics.bodyWidth > width + 1) failures.push(name + ': horizontal overflow');
             if (!metrics.firstScreenCovered) failures.push(name + ': hero shorter than viewport');
+            if (!metrics.heroArtLoaded || !metrics.heroArtNaturalSize?.[0]) failures.push(name + ': vector hero artwork failed to load');
+            if (metrics.heroVerticalGaps && Object.values(metrics.heroVerticalGaps).some(gap => gap < -2)) failures.push(name + ': mobile hero elements overlap ' + JSON.stringify(metrics.heroVerticalGaps));
             if (metrics.clippedHeadings.length) failures.push(name + ': clipped headings ' + metrics.clippedHeadings.join(', '));
             if (pageErrors.length) failures.push(name + ': JS errors ' + pageErrors.join('; '));
             if (metrics.mobileMenuAvailable) {
