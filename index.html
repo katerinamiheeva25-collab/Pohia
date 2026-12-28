@@ -96,120 +96,67 @@ footer{padding:27px 6vw;background:var(--acid);display:flex;justify-content:spac
 @media(max-width:700px){html{scroll-snap-type:y proximity}.site-header{position:absolute;padding:20px 18px}.logo{font-size:19px;letter-spacing:.3em}.brand{gap:13px}.brand-divider{height:27px}.brand-sub{display:none}.main-nav{gap:0}.main-nav a:not(.nav-pill){display:none}.nav-pill{font-size:11px;padding:10px 14px}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:95px 22px 34px;gap:0}.hero-copy{padding:0}.eyebrow{font-size:10px;letter-spacing:.32em}.hero h1{font-size:clamp(47px,12.5vw,72px);line-height:.94;margin-top:20px}.hero-tagline{gap:14px;margin:20px 0 24px}.slash{font-size:60px}.hero-tagline p{font-size:12px;letter-spacing:.17em}.hero-actions{gap:18px}.primary-btn{padding:17px 20px;font-size:14px;gap:17px}.play-ring{width:46px;height:46px}.watch-link{font-size:11px;gap:10px}.hero-art{width:min(100%,420px);height:auto;margin:-2px auto 0;max-height:34svh;overflow:visible}.hero-art svg{max-height:34svh}.features{margin-top:auto;padding-top:18px;gap:9px;justify-content:space-between}.feature{gap:6px;font-size:9px}.feature-icon{font-size:21px}.feature+.feature{padding-left:9px}.section{padding:72px 22px}.intro,.format{min-height:auto;grid-template-columns:1fr;gap:26px}.intro-copy,.format-copy p{font-size:15px}.heading{font-size:clamp(39px,10vw,58px)}.symbol-disc{width:190px;grid-row:1}.lessons{min-height:auto}.section-head{display:block;margin-bottom:30px}.section-head p{margin-top:19px}.lesson-grid{grid-template-columns:1fr}.lesson{min-height:280px;padding:24px}.lesson h3{margin-top:38px;font-size:34px}.lesson p{font-size:13px}.motivation{min-height:76svh;padding:80px 23px}.motivation h2{font-size:clamp(42px,11vw,62px)}.motivation p{font-size:14px}.slide-progress{right:9px;gap:11px}.slide-progress a{width:7px;height:7px}footer{padding:23px 22px;flex-direction:column;font-size:10px;gap:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-ready .reveal{opacity:1;transform:none}}
 
-/* Approved reference composition: independent desktop and square mobile layouts */
-.site-header{position:absolute;z-index:30;top:0;left:0;width:100%;padding:24px 4.8vw;display:flex;align-items:center;justify-content:space-between}
-.mobile-menu-btn,.mobile-menu-panel{display:none}
-.slide-progress{display:none!important}
-.reference-hero{
-  position:relative;display:block!important;width:100%;height:auto;min-height:0!important;
-  aspect-ratio:16/9;padding:8.7% 5vw 3.4%;overflow:hidden;background:#c8ff16;
+
+/* Exact approved raster references: independent desktop and mobile artwork */
+.reference-hero-raster{
+  position:relative!important;display:block!important;width:100%;height:auto!important;min-height:0!important;
+  aspect-ratio:700/394;padding:0!important;margin:0!important;overflow:hidden;background:#c8ff16;
 }
-.reference-hero .hero-copy{position:relative;z-index:3;width:51%;max-width:760px;padding:0;margin:0}
-.reference-hero .eyebrow{font-size:clamp(10px,.95vw,14px);letter-spacing:.42em}
-.reference-hero h1{font:500 clamp(54px,6.1vw,100px)/.91 "Playfair Display",Georgia,serif;text-transform:uppercase;letter-spacing:-.055em;margin:28px 0 0;max-width:760px}
-.reference-hero .hero-tagline{display:flex;align-items:center;gap:26px;margin:27px 0 32px}
-.reference-hero .hero-tagline p{font-size:clamp(14px,1.3vw,20px);letter-spacing:.24em;line-height:1.42;font-weight:700;margin:0;max-width:460px;text-transform:uppercase}
-.reference-hero .slash{font-family:Georgia,serif;color:#a00008;font-size:82px;font-style:italic;line-height:.7}
-.reference-hero .hero-actions{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.reference-hero .primary-btn{min-height:68px;padding:18px 30px;font-size:17px}
-.reference-hero .watch-link{font-size:14px}
-.reference-hero .features{display:flex;align-items:center;gap:24px;margin-top:45px}
-.reference-hero .feature{font-size:13px;gap:13px}
-.reference-hero .feature+.feature{border-left:1px solid #1115;padding-left:25px}
-.reference-hero .feature-icon{font-size:28px}
-.reference-hero-art{
-  position:absolute;z-index:1;right:-1%;top:8%;width:57%;height:90%;
-  background-image:url("assets/hero-reference.webp");background-repeat:no-repeat;
-  background-size:200% 115%;background-position:right 57%;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 9%);
-  mask-image:linear-gradient(to right,transparent 0%,#000 9%);
+.reference-picture,.reference-image{display:block;width:100%;height:auto;margin:0;padding:0}
+.reference-image{object-fit:contain}
+.hero-hotspot{
+  position:absolute;z-index:5;display:block;border:0;padding:0;margin:0;background:transparent;
+  color:transparent;text-decoration:none;cursor:pointer;outline-offset:2px;
 }
-@media(max-width:980px) and (min-width:701px){
- .reference-hero{padding-top:10%;padding-left:4vw;padding-right:4vw}
- .reference-hero .hero-copy{width:53%}
- .reference-hero h1{font-size:clamp(50px,6.5vw,74px)}
- .reference-hero .features{gap:12px;margin-top:32px}
- .reference-hero .feature{font-size:11px;gap:7px}
- .reference-hero .feature+.feature{padding-left:14px}
- .reference-hero .feature-icon{font-size:23px}
- .reference-hero .primary-btn{min-height:58px;padding:15px 20px;font-size:14px}
- .reference-hero .watch-link{font-size:12px}
- .reference-hero .play-ring{width:48px;height:48px}
-}
+.hero-hotspot:focus-visible{outline:2px solid #111;outline-offset:1px}
+.hero-brand-hotspot{left:2.5%;top:1%;width:35%;height:10%}
+.hero-hotspot-about{left:49.4%;top:2%;width:7.7%;height:7%}
+.hero-hotspot-format{left:57.5%;top:2%;width:6.1%;height:7%}
+.hero-hotspot-audience{left:63.6%;top:2%;width:6.5%;height:7%}
+.hero-hotspot-program{left:70.3%;top:2%;width:7.7%;height:7%}
+.hero-hotspot-free{left:80.3%;top:1.5%;width:16.5%;height:8%}
+.hero-hotspot-cta{left:4.7%;top:69.5%;width:27.5%;height:10.5%}
+.hero-hotspot-watch{left:32.7%;top:69.5%;width:17.5%;height:11%}
+.hero-hotspot-menu{display:none}
+.mobile-menu-panel{display:none;position:absolute;z-index:10;right:4%;top:11%;min-width:52%;max-width:70%;padding:18px 20px;background:#080808;color:#c8ff16;box-shadow:0 12px 30px #0003}
+.mobile-menu-panel:not([hidden]){display:flex;flex-direction:column;gap:15px}
+.mobile-menu-panel a{font-size:13px;font-weight:700;color:#c8ff16;text-decoration:none}
 @media(max-width:700px){
- .site-header{position:absolute;padding:17px 18px;align-items:center}
- .site-header .brand{gap:11px}
- .site-header .logo{font-size:19px;letter-spacing:.28em}
- .site-header .brand-divider{height:25px}
- .site-header .brand-sub{display:inline;font-size:9px;letter-spacing:.2em;white-space:nowrap}
- .site-header .main-nav{display:none}
- .mobile-menu-btn{display:block;border:0;background:transparent;color:#080808;font-size:29px;line-height:1;padding:2px 0 2px 12px;cursor:pointer}
- .mobile-menu-panel{display:none;position:absolute;z-index:40;right:14px;top:62px;min-width:190px;padding:18px 20px;background:#080808;color:#c8ff16;box-shadow:0 12px 30px #0003}
- .mobile-menu-panel:not([hidden]){display:flex;flex-direction:column;gap:15px}
- .mobile-menu-panel a{font-size:13px;font-weight:700}
- .reference-hero{
-   display:block!important;aspect-ratio:1/1;width:100%;height:auto;min-height:0!important;
-   padding:19% 5.5% 4%;overflow:hidden;
- }
- .reference-hero .hero-copy{width:100%;max-width:none;padding:0}
- .reference-hero .eyebrow{font-size:9px;letter-spacing:.31em}
- .reference-hero h1{position:relative;z-index:3;font-size:clamp(39px,10.7vw,52px);line-height:.91;letter-spacing:-.055em;margin:17px 0 0;width:67%}
- .reference-hero-art{
-   z-index:1;top:17%;right:-2%;width:68%;height:48%;
-   background-size:205% 145%;background-position:right 63%;
-   -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 13%);
-   mask-image:linear-gradient(to right,transparent 0%,#000 13%);
- }
- .reference-hero .hero-tagline{position:absolute;z-index:4;left:5.5%;top:48.2%;gap:13px;margin:0}
- .reference-hero .slash{font-size:58px}
- .reference-hero .hero-tagline p{font-size:11px;letter-spacing:.16em;line-height:1.5;max-width:235px}
- .reference-hero .hero-actions{position:absolute;z-index:4;left:5.5%;top:59.5%;right:5.5%;gap:14px;align-items:flex-start;flex-direction:column}
- .reference-hero .primary-btn{min-height:0;padding:14px 19px;font-size:13px;gap:17px}
- .reference-hero .watch-link{font-size:11px;gap:10px}
- .reference-hero .play-ring{width:42px;height:42px}
- .reference-hero .features{position:absolute;z-index:4;left:5.5%;right:5.5%;bottom:4.5%;margin:0;gap:0;justify-content:space-between;align-items:flex-start}
- .reference-hero .feature{gap:5px;font-size:8px;line-height:1.25;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}
- .reference-hero .feature-icon{font-size:22px}
- .reference-hero .feature+.feature{padding-left:6px;border-left:1px solid #1114}
- .reference-hero .features .feature span:last-child{min-height:24px}
+ .reference-hero-raster{aspect-ratio:1/1}
+ .reference-hero-raster .reference-image{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+ .hero-brand-hotspot{left:4%;top:1%;width:63%;height:8.5%}
+ .hero-hotspot-about,.hero-hotspot-format,.hero-hotspot-audience,.hero-hotspot-program,.hero-hotspot-free{display:none}
+ .hero-hotspot-menu{display:block;left:85%;top:1.5%;width:11%;height:8%}
+ .hero-hotspot-cta{left:5.5%;top:56.2%;width:53%;height:10.2%}
+ .hero-hotspot-watch{left:5.5%;top:67.2%;width:56%;height:11%}
+ .mobile-menu-panel{top:10%;right:3%;min-width:54%;max-width:72%}
 }
 
 </style>
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="#top" aria-label="ПОХЬЯ, на главную">
-    <span class="logo">ПОХЬЯ</span><span class="brand-divider"></span><span class="brand-sub">ШКОЛА АССИСТЕНТОВ</span>
-  </a>
-  <nav class="main-nav" aria-label="Главная навигация">
-    <a href="#about">О программе</a><a href="#format">Формат</a><a href="#motivation">Для кого</a><a href="#lessons">Программа</a>
-    <a class="nav-pill" href="#lessons">Бесплатный доступ&nbsp; ↗</a>
-  </nav>
-  <button class="mobile-menu-btn" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
-</header>
-<nav class="mobile-menu-panel" aria-label="Мобильная навигация" hidden>
-  <a href="#about">О программе</a><a href="#format">Формат</a><a href="#motivation">Для кого</a><a href="#lessons">Программа</a><a href="#lessons">Бесплатный доступ</a>
-</nav>
-
-
-
 <main>
-<section class="hero slide reference-hero" id="top" aria-labelledby="hero-title">
-  <div class="reference-hero-art" aria-hidden="true"></div>
-  <div class="hero-copy reveal">
-    <div class="eyebrow">БЕСПЛАТНОЕ ОБУЧЕНИЕ</div>
-    <h1 id="hero-title">ПРОФЕССИЯ<br>БИЗНЕС-<br>АССИСТЕНТ</h1>
-    <div class="hero-tagline"><span class="slash">╱</span><p>ТВОЯ ТОЧКА<br>В НОВОЙ РЕАЛЬНОСТИ</p></div>
-    <div class="hero-actions">
-      <a class="primary-btn" href="#lessons">Записаться бесплатно <span aria-hidden="true">→</span></a>
-      <a class="watch-link" href="#format"><span class="play-ring" aria-hidden="true">▶</span><span>1 минута<br>о программе</span></a>
-    </div>
-    <div class="features" aria-label="Особенности обучения">
-      <div class="feature"><span class="feature-icon" aria-hidden="true">▱</span><span>Онлайн-<br>формат</span></div>
-      <div class="feature"><span class="feature-icon" aria-hidden="true">♧</span><span>Практика<br>на реальных задачах</span></div>
-      <div class="feature"><span class="feature-icon" aria-hidden="true">ϟ</span><span>Старт<br>без опыта</span></div>
-    </div>
-  </div>
+<section class="hero slide reference-hero-raster" id="top" aria-label="Бесплатное обучение профессии бизнес-ассистент">
+  <picture class="reference-picture">
+    <source media="(max-width: 700px)" srcset="assets/hero-mobile.webp">
+    <img class="reference-image" src="assets/hero-desktop.webp" width="700" height="394" alt="Бесплатное обучение профессии бизнес-ассистент. Твоя точка в новой реальности." fetchpriority="high" decoding="async">
+  </picture>
+  <a class="hero-hotspot hero-brand-hotspot" href="#top" aria-label="На главную"></a>
+  <a class="hero-hotspot hero-hotspot-about" href="#about" aria-label="О программе"></a>
+  <a class="hero-hotspot hero-hotspot-format" href="#format" aria-label="Формат обучения"></a>
+  <a class="hero-hotspot hero-hotspot-audience" href="#motivation" aria-label="Для кого обучение"></a>
+  <a class="hero-hotspot hero-hotspot-program" href="#lessons" aria-label="Программа обучения"></a>
+  <a class="hero-hotspot hero-hotspot-free" href="#lessons" aria-label="Бесплатный доступ"></a>
+  <a class="hero-hotspot hero-hotspot-cta" href="#lessons" aria-label="Записаться бесплатно"></a>
+  <a class="hero-hotspot hero-hotspot-watch" href="#format" aria-label="Одна минута о программе"></a>
+  <button class="hero-hotspot hero-hotspot-menu" type="button" aria-label="Открыть меню" aria-expanded="false"></button>
+  <nav class="mobile-menu-panel" aria-label="Мобильная навигация" hidden>
+    <a href="#about">О программе</a>
+    <a href="#format">Формат</a>
+    <a href="#motivation">Для кого</a>
+    <a href="#lessons">Программа</a>
+    <a href="#lessons">Бесплатный доступ</a>
+  </nav>
 </section>
 
 <section class="intro section slide" id="about">
@@ -272,7 +219,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 
 <script>
 (() => {
- const btn=document.querySelector('.mobile-menu-btn');
+ const btn=document.querySelector('.hero-hotspot-menu');
  const menu=document.querySelector('.mobile-menu-panel');
  if(!btn||!menu)return;
  btn.addEventListener('click',()=>{
