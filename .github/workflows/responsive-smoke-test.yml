@@ -1,0 +1,98 @@
+name: Responsive browser checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  responsive-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install browser test tools
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run viewport and interaction checks
+        run: |
+          python3 -m http.server 8765 >/tmp/pohia-http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+
+          const viewports = [
+            [1920,1080,'desktop-1920x1080'],
+            [1440,900,'desktop-1440x900'],
+            [1366,768,'desktop-1366x768'],
+            [1024,768,'desktop-1024x768'],
+            [768,1024,'tablet-768x1024'],
+            [390,844,'mobile-390x844'],
+            [375,812,'mobile-375x812'],
+            [360,800,'mobile-360x800']
+          ];
+
+          const browser = await chromium.launch({headless:true});
+          const failures = [];
+          const results = [];
+          for (const [width,height,name] of viewports) {
+            const page = await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+            const pageErrors = [];
+            page.on('pageerror', e => pageErrors.push(e.message));
+            await page.goto('http://127.0.0.1:8765/', {waitUntil:'domcontentloaded'});
+            await page.locator('.hero').waitFor();
+            await page.evaluate(() => document.fonts.ready);
+            const metrics = await page.evaluate(() => {
+              const hero = document.querySelector('.hero');
+              const rect = hero.getBoundingClientRect();
+              const menuButton = document.querySelector('.menu-toggle');
+              const headings = [...document.querySelectorAll('h1,h2,h3')];
+              const clippedHeadings = headings.filter(el => {
+                const r = el.getBoundingClientRect();
+                const cs = getComputedStyle(el);
+                return cs.display !== 'none' && (el.scrollWidth > el.clientWidth + 2 || r.width < 1);
+              }).map(el => el.textContent.trim());
+              return {
+                viewport:{width:innerWidth,height:innerHeight},
+                documentWidth:document.documentElement.scrollWidth,
+                bodyWidth:document.body.scrollWidth,
+                heroHeight:Math.round(rect.height),
+                firstScreenCovered:rect.height >= innerHeight - 2,
+                mobileMenuAvailable:!!menuButton && getComputedStyle(menuButton).display !== 'none',
+                clippedHeadings
+              };
+            });
+            if (metrics.documentWidth > width + 1 || metrics.bodyWidth > width + 1) failures.push(name + ': horizontal overflow');
+            if (!metrics.firstScreenCovered) failures.push(name + ': hero shorter than viewport');
+            if (metrics.clippedHeadings.length) failures.push(name + ': clipped headings ' + metrics.clippedHeadings.join(', '));
+            if (pageErrors.length) failures.push(name + ': JS errors ' + pageErrors.join('; '));
+            if (metrics.mobileMenuAvailable) {
+              await page.locator('.menu-toggle').click();
+              const opened = await page.locator('.mobile-nav').evaluate(el => !el.hidden);
+              if (!opened) failures.push(name + ': menu did not open');
+              await page.locator('.mobile-nav a[href="#about"]').click();
+              if (!page.url().endsWith('#about')) failures.push(name + ': menu anchor did not navigate');
+              const closed = await page.locator('.mobile-nav').evaluate(el => el.hidden);
+              if (!closed) failures.push(name + ': menu did not close after navigation');
+            } else {
+              await page.locator('.desktop-nav a[href="#about"]').click();
+              if (!page.url().endsWith('#about')) failures.push(name + ': desktop navigation did not navigate');
+            }
+            results.push({name,...metrics,pageErrors});
+            await page.close();
+          }
+          await browser.close();
+          console.log(JSON.stringify({results,failures},null,2));
+          if (failures.length) process.exit(1);
+          JS
