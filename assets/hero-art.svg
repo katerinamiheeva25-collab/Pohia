@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 700" role="img" aria-labelledby="artTitle artDesc">
+<title id="artTitle">Камень со снежным символом на фоне красного круга</title>
+<desc id="artDesc">Векторная зимняя композиция: тёмный камень с геометрическим знаком, красная атласная лента и заснеженные еловые ветви.</desc>
+<defs>
+  <radialGradient id="disc" cx="44%" cy="35%" r="68%">
+    <stop offset="0" stop-color="#b40a12"/>
+    <stop offset=".68" stop-color="#a00008"/>
+    <stop offset="1" stop-color="#780008"/>
+  </radialGradient>
+  <linearGradient id="stoneFront" x1="20%" y1="0%" x2="90%" y2="100%">
+    <stop offset="0" stop-color="#887e69"/>
+    <stop offset=".2" stop-color="#655b49"/>
+    <stop offset=".55" stop-color="#433d32"/>
+    <stop offset="1" stop-color="#24231f"/>
+  </linearGradient>
+  <linearGradient id="stoneSide" x1="0%" y1="0%" x2="100%" y2="35%">
+    <stop offset="0" stop-color="#a49a83"/>
+    <stop offset=".32" stop-color="#756b56"/>
+    <stop offset=".7" stop-color="#403d33"/>
+    <stop offset="1" stop-color="#282720"/>
+  </linearGradient>
+  <linearGradient id="stoneLeft" x1="10%" y1="20%" x2="90%" y2="90%">
+    <stop offset="0" stop-color="#a49b85"/>
+    <stop offset=".42" stop-color="#766d5a"/>
+    <stop offset="1" stop-color="#39372f"/>
+  </linearGradient>
+  <linearGradient id="snow" x1="20%" y1="0%" x2="80%" y2="100%">
+    <stop offset="0" stop-color="#fffdf3"/>
+    <stop offset=".5" stop-color="#e7e3d8"/>
+    <stop offset="1" stop-color="#aaa99d"/>
+  </linearGradient>
+  <linearGradient id="snowShade" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fffef8"/>
+    <stop offset="1" stop-color="#bdb9ac"/>
+  </linearGradient>
+  <linearGradient id="ribbon" x1="0" y1="0" x2="0.2" y2="1">
+    <stop offset="0" stop-color="#ec2630"/>
+    <stop offset=".18" stop-color="#b50a15"/>
+    <stop offset=".5" stop-color="#710008"/>
+    <stop offset=".78" stop-color="#c8111c"/>
+    <stop offset="1" stop-color="#5a0005"/>
+  </linearGradient>
+  <linearGradient id="ribbonLight" x1="0" y1="0" x2="0.1" y2="1">
+    <stop offset="0" stop-color="#ff6262"/>
+    <stop offset=".35" stop-color="#c91a24"/>
+    <stop offset="1" stop-color="#750008"/>
+  </linearGradient>
+  <filter id="stoneTexture" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="12" result="noise"/>
+    <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+    <feComponentTransfer><feFuncA type="table" tableValues="0 .16"/></feComponentTransfer>
+    <feBlend in="SourceGraphic" mode="soft-light"/>
+  </filter>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/>
+    <feOffset dy="9" result="offset"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="stoneClip">
+    <path d="M151 570 C166 526 193 480 231 432 C258 397 292 360 313 306 C334 248 361 175 416 126 C445 100 477 103 503 132 C535 169 552 226 565 294 L625 545 C639 591 623 625 577 638 L217 637 C165 633 137 610 151 570Z"/>
+  </clipPath>
+</defs>
+
+<!-- A pure vector red disc. The lime background remains the page background. -->
+<circle cx="392" cy="286" r="248" fill="url(#disc)"/>
+<circle cx="392" cy="286" r="246" fill="none" stroke="#c72a2d" stroke-opacity=".28" stroke-width="2"/>
+
+<!-- Rear stone and rock silhouette. -->
+<path d="M102 590 C112 541 137 489 178 445 C206 413 237 399 265 411 C300 426 315 468 324 510 L348 602 137 636Z" fill="url(#stoneLeft)" filter="url(#softShadow)"/>
+<path d="M111 566 C145 507 177 463 218 437 C241 424 264 426 280 449 C250 450 222 476 201 509 C177 548 169 588 165 624 L124 620Z" fill="#b0a58e" opacity=".35"/>
+<path d="M112 572 C150 506 178 458 218 432 C244 416 267 422 286 449 C251 444 222 465 196 511 C174 551 165 588 153 614" fill="none" stroke="url(#snow)" stroke-width="21" stroke-linecap="round"/>
+<path d="M100 577 C130 546 144 516 160 500 C162 522 150 550 137 574 C159 550 170 527 185 507" fill="none" stroke="#fffdf4" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+
+<!-- Main stone body, shaped from layered vector facets. -->
+<path d="M151 570 C166 526 193 480 231 432 C258 397 292 360 313 306 C334 248 361 175 416 126 C445 100 477 103 503 132 C535 169 552 226 565 294 L625 545 C639 591 623 625 577 638 L217 637 C165 633 137 610 151 570Z" fill="url(#stoneFront)" filter="url(#softShadow)"/>
+<path d="M416 126 C445 100 477 103 503 132 C535 169 552 226 565 294 L625 545 C639 591 623 625 577 638 L492 634 C525 583 516 510 508 440 C499 358 480 267 456 205 C444 169 429 144 416 126Z" fill="url(#stoneSide)" opacity=".92"/>
+<path d="M313 306 C334 248 361 175 416 126 C392 192 381 261 372 324 C355 424 333 531 340 637 L217 637 C165 633 137 610 151 570 C166 526 193 480 231 432 C258 397 292 360 313 306Z" fill="url(#stoneLeft)" opacity=".78"/>
+<path d="M313 306 C342 242 361 175 416 126 C393 179 370 250 356 313 C336 411 313 520 322 633" fill="none" stroke="#c1b69b" stroke-opacity=".22" stroke-width="5"/>
+
+<!-- Snow crown: layered, uneven edges, not a bitmap. -->
+<path d="M311 310 C326 277 330 248 344 220 C360 188 384 158 410 137 C428 119 452 111 472 118 C450 128 430 146 417 166 C394 200 383 241 369 278 C359 307 348 326 329 341Z" fill="url(#snow)" />
+<path d="M340 246 C357 202 379 165 409 138 C431 119 454 112 471 119 C447 127 429 148 414 171 C395 201 382 240 367 267 C357 286 344 303 329 309 C333 287 335 265 340 246Z" fill="#fffdf7"/>
+<path d="M416 134 C446 105 477 107 501 136 C525 165 539 211 550 263 C529 239 519 207 503 187 C481 160 453 150 416 159Z" fill="url(#snowShade)"/>
+<path d="M474 124 C503 135 524 177 538 224 C545 258 552 286 563 323 C544 299 532 273 522 242 C510 203 494 169 474 124Z" fill="#d2cec2"/>
+<path d="M353 264 C379 237 406 205 424 177 C447 150 467 142 493 153" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".88"/>
+<path d="M364 286 C391 252 411 222 432 195 C454 173 476 168 498 185" fill="none" stroke="#bdb9ad" stroke-width="3" opacity=".7"/>
+<path d="M502 163 C527 203 540 265 558 325" fill="none" stroke="#fffdf4" stroke-width="7" stroke-linecap="round" opacity=".88"/>
+
+<!-- Stone grain and facets, clipped to the silhouette. -->
+<g clip-path="url(#stoneClip)" filter="url(#stoneTexture)">
+  <path d="M230 422l40-38 19-5-26 52-50 67M286 364l43-37-4 43-41 49M353 208l32-51-8 73-36 63M458 153l35 25 21 68-28-39Z" fill="#b3a68c" opacity=".22"/>
+  <path d="M209 520l57-83m-27 130 72-108m-40 156 62-116m-14-131 38-70m-17 248 56-94m5-224 22-48m-8 294 60-110m-16-96 35 83m-16 99 34 106" stroke="#d4c6a9" stroke-opacity=".19" stroke-width="2" fill="none"/>
+  <path d="M267 450l18-14m-39 49 15-8m93-166 15-21m14-43 11-16m45 1 11-10m44 113 12 23m18 68 13 40m-257 70 14-22m87-12 12-18m60 71 18-21m52-68 17-11" stroke="#191a17" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+  <path d="M214 584c54-21 84-17 119-5m13-37c45-13 79-14 112-2m-166-133c20-12 37-16 53-19m93-159c25-9 49-9 67 2" stroke="#cfc4aa" stroke-opacity=".13" stroke-width="8" fill="none"/>
+  <path d="M243 480l10-17m35-50 9-16m48-86 12-24m24-64 9-17m79 42 13 22m47 108 8 21m28 97 8 25" stroke="#e1d6bd" stroke-opacity=".24" stroke-width="1.5"/>
+</g>
+
+<!-- Snow shelves on the lower shoulders of the stone. -->
+<path d="M142 558 C165 546 179 523 197 505 C213 487 227 476 247 474 C228 501 217 529 206 550 C187 583 172 594 145 594Z" fill="url(#snow)"/>
+<path d="M137 570 C160 550 183 528 203 508 C218 494 231 487 247 481" fill="none" stroke="#fffdf7" stroke-width="8" stroke-linecap="round"/>
+<path d="M507 548 C536 534 562 528 587 535 C607 540 619 555 628 573 C602 565 580 567 559 576 C538 584 520 588 500 578Z" fill="url(#snow)"/>
+<path d="M516 551 C551 533 581 536 604 548" stroke="#fffdf4" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+<!-- Carved geometric snow-sign on the stone. -->
+<g transform="translate(435 352)" filter="url(#softShadow)">
+  <g fill="none" stroke="#2b281f" stroke-opacity=".62" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 3)">
+    <path d="M0-57v114M-57 0H57M-39-39 39 39M39-39-39 39"/>
+    <path d="M0-57l-14 16m14-16 14 16M0 57l-14-16m14 16 14-16M-57 0l16-14m-16 14 16 14M57 0 41-14m16 14L41 14"/>
+  </g>
+  <g fill="none" stroke="#e6d9bb" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0-57v114M-57 0H57M-39-39 39 39M39-39-39 39"/>
+    <path d="M0-57l-14 16m14-16 14 16M0 57l-14-16m14 16 14-16M-57 0l16-14m-16 14 16 14M57 0 41-14m16 14L41 14"/>
+  </g>
+  <path d="M0-24 24 0 0 24-24 0Z" fill="#b6a78b" stroke="#e9ddc3" stroke-width="3"/>
+  <circle r="5" fill="#e9ddc3"/>
+</g>
+
+<!-- Rear loop of the red satin ribbon. -->
+<path d="M510 399 C595 401 703 423 737 487 C762 536 719 566 655 554 C622 548 594 531 572 512" fill="none" stroke="#530006" stroke-width="37" stroke-linecap="round"/>
+<path d="M510 394 C595 397 704 419 739 484 C762 529 724 554 661 543 C624 537 597 520 576 503" fill="none" stroke="url(#ribbon)" stroke-width="30" stroke-linecap="round"/>
+<path d="M528 397 C613 405 700 431 729 485" fill="none" stroke="#ff7770" stroke-opacity=".42" stroke-width="3.5" stroke-linecap="round"/>
+
+<!-- Front ribbon fold and tail. -->
+<path d="M282 565 C333 502 395 477 465 486 C533 495 588 531 650 547 C679 554 704 550 731 536 C707 576 672 604 627 601 C555 596 505 549 443 538 C378 526 333 551 292 600Z" fill="#650007"/>
+<path d="M278 560 C329 501 392 481 464 491 C530 501 589 536 649 550 C683 558 707 548 730 535 C704 573 671 593 630 590 C564 587 506 542 445 531 C384 520 336 545 292 590Z" fill="url(#ribbon)"/>
+<path d="M305 553 C357 508 406 496 465 503 C518 509 565 535 608 554" fill="none" stroke="#ff6c65" stroke-width="4" stroke-linecap="round" opacity=".68"/>
+<path d="M315 584 C287 635 292 671 327 699" fill="none" stroke="#670006" stroke-width="33" stroke-linecap="round"/>
+<path d="M311 581 C283 632 288 668 321 695" fill="none" stroke="url(#ribbonLight)" stroke-width="26" stroke-linecap="round"/>
+<path d="M305 590 C286 632 293 658 311 678" fill="none" stroke="#ff8178" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+
+<!-- Snow and fir branches in the foreground. -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 516 C165 574 306 613 457 606 C573 600 670 567 755 549" stroke="#493b20" stroke-width="8"/>
+  <path d="M22 512 C164 570 306 607 457 600 C573 594 670 561 755 543" stroke="#a18b4d" stroke-width="2.2" opacity=".8"/>
+  <path d="M190 573 C140 530 99 503 54 486 M283 600 C242 550 211 512 174 480 M386 608 C365 553 333 516 301 488 M495 601 C494 547 470 512 443 477 M599 583 C619 533 624 498 612 465 M674 565 C709 526 728 492 729 456" stroke="#5b4926" stroke-width="5"/>
+</g>
+<path d="M34.0 520.0 Q25.5 508.4 18.5 504.3 M34.0 520.0 Q39.6 530.5 45.1 536.9" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M55.5 523.8 Q48.1 510.1 42.1 504.3 M55.5 523.8 Q62.6 534.2 69.7 540.5" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M77.0 527.5 Q66.8 515.0 58.4 510.3 M77.0 527.5 Q86.2 536.8 95.3 542.1" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M98.5 531.0 Q86.5 519.3 76.6 515.2 M98.5 531.0 Q108.1 541.0 117.6 547.0" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M120.1 534.3 Q110.0 519.1 101.8 512.2 M120.1 534.3 Q128.3 546.6 136.5 555.0" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M141.6 537.4 Q131.7 521.0 123.6 513.1 M141.6 537.4 Q149.3 551.0 156.9 560.6" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M163.1 540.3 Q149.4 526.6 138.1 520.7 M163.1 540.3 Q173.0 553.1 182.8 561.9" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M184.6 543.1 Q170.4 528.6 158.9 522.2 M184.6 543.1 Q196.7 554.4 208.7 561.7" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M206.1 545.6 Q195.1 527.3 186.0 517.7 M206.1 545.6 Q218.0 558.1 229.8 566.6" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M227.6 548.0 Q214.9 530.1 204.5 521.0 M227.6 548.0 Q237.4 563.1 247.2 574.3" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M249.2 550.2 Q232.7 535.5 219.3 529.0 M249.2 550.2 Q258.6 566.2 268.1 578.1" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M270.7 552.2 Q255.7 534.9 243.5 526.2 M270.7 552.2 Q282.8 566.5 294.9 576.8" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M292.2 554.0 Q280.3 533.6 270.5 522.4 M292.2 554.0 Q306.2 566.7 320.3 575.4" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M313.7 555.7 Q298.3 537.7 285.7 528.5 M313.7 555.7 Q326.7 570.0 339.8 580.3" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M335.2 557.2 Q317.5 541.6 303.0 534.3 M335.2 557.2 Q345.7 574.0 356.2 586.8" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M356.7 558.4 Q342.4 538.9 330.6 528.4 M356.7 558.4 Q367.3 575.4 377.9 588.3" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M378.2 559.5 Q365.4 538.6 355.0 527.0 M378.2 559.5 Q391.6 574.2 405.0 584.8" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M399.8 560.4 Q382.7 543.5 368.8 535.1 M399.8 560.4 Q414.4 573.6 429.0 582.7" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M421.3 561.2 Q404.0 544.7 389.8 536.7 M421.3 561.2 Q434.1 576.2 447.0 587.2" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M442.8 561.7 Q429.8 541.3 419.2 530.0 M442.8 561.7 Q453.0 578.7 463.2 591.8" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M464.3 562.1 Q450.7 542.4 439.7 531.8 M464.3 562.1 Q475.0 578.4 485.8 590.8" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M485.8 562.2 Q468.7 546.8 454.8 539.7 M485.8 562.2 Q499.0 575.9 512.3 585.6" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M507.3 562.2 Q492.0 545.3 479.5 536.9 M507.3 562.2 Q521.0 574.8 534.7 583.4" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M528.8 562.0 Q517.4 542.4 508.1 531.8 M528.8 562.0 Q540.2 576.5 551.6 586.9" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M550.4 561.7 Q536.7 544.6 525.5 536.1 M550.4 561.7 Q559.4 577.3 568.4 589.0" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M571.9 561.1 Q556.4 547.2 543.7 541.3 M571.9 561.1 Q581.7 575.5 591.6 585.9" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M593.4 560.3 Q581.1 543.9 571.0 535.9 M593.4 560.3 Q605.1 572.1 616.8 579.9" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M614.9 559.4 Q604.9 542.1 596.7 533.4 M614.9 559.4 Q626.3 570.5 637.7 577.7" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M636.4 558.3 Q623.8 544.5 613.5 538.6 M636.4 558.3 Q645.4 570.9 654.5 579.5" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M657.9 557.0 Q645.3 544.5 635.0 539.8 M657.9 557.0 Q665.2 570.0 672.4 579.1" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M679.5 555.5 Q670.3 540.8 662.9 534.1 M679.5 555.5 Q687.5 567.0 695.6 574.5" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<path d="M701.0 553.9 Q692.4 539.9 685.3 533.8 M701.0 553.9 Q710.1 563.2 719.2 568.5" fill="none" stroke="#68712c" stroke-width="1.95" stroke-linecap="round"/>
+<path d="M722.5 552.0 Q712.0 541.2 703.5 537.9 M722.5 552.0 Q730.9 561.0 739.2 566.0" fill="none" stroke="#806c35" stroke-width="2.20" stroke-linecap="round"/>
+<path d="M744.0 550.0 Q734.9 539.1 727.4 535.6 M744.0 550.0 Q750.3 559.9 756.6 565.9" fill="none" stroke="#3f4820" stroke-width="1.70" stroke-linecap="round"/>
+<g fill="none" stroke="#f4f0e5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M50 505c32-12 46-8 67 5m-12-13c17-8 27-6 39 1m72 44c21-14 39-12 57-3m57 39c28-16 49-18 68-10m52 15c24-14 45-14 62-7m52 3c19-12 35-13 50-8m33-21c16-12 28-14 42-10" stroke-width="7" opacity=".9"/>
+  <path d="M86 524l-15-9m42 3-10-12m92 52-9-13m34 22-8-15m97 33-4-15m49 25-1-15m65 6 6-14m48 14 9-14m55-4 9-12m58-10 10-10" stroke-width="3.5" opacity=".85"/>
+</g>
+<g fill="#fffdf4" opacity=".96">
+  <circle cx="91" cy="492" r="3.5"/><circle cx="147" cy="538" r="3"/><circle cx="220" cy="566" r="3.5"/>
+  <circle cx="302" cy="590" r="3"/><circle cx="377" cy="602" r="3.6"/><circle cx="459" cy="594" r="3"/>
+  <circle cx="538" cy="580" r="3.5"/><circle cx="618" cy="559" r="3"/><circle cx="685" cy="541" r="3.4"/>
+</g>
+</svg>

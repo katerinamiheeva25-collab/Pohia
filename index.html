@@ -211,12 +211,9 @@
     .watch-link:hover .play-button{background:var(--ink);color:var(--acid);transform:scale(1.05)}
     .hero-art{
       position:relative;z-index:1;width:100%;max-width:760px;justify-self:end;align-self:center;
-      aspect-ratio:942/846;
-      background-image:url("assets/hero-reference.webp");
-      background-repeat:no-repeat;
-      background-size:177.495% 111.229%;
-      background-position:right bottom;
+      aspect-ratio:780/700;
     }
+    .hero-art img{display:block;width:100%;height:auto;object-fit:contain;overflow:visible}
     .hero-benefits{
       display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
       align-items:center;gap:0;
@@ -414,7 +411,7 @@
       .hero-tagline p{max-width:290px;font-size:clamp(11px,3vw,13px);letter-spacing:.2em;line-height:1.6}
       .hero-art{
         order:4;position:relative;z-index:1;top:auto;right:auto;align-self:center;
-        width:min(64vw,248px);max-width:none;aspect-ratio:942/846;
+        width:min(64vw,248px);max-width:none;aspect-ratio:780/700;
         margin:0 auto 6px;flex:0 0 auto;pointer-events:none;
       }
       .hero-actions{order:5;position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:4px}
@@ -553,7 +550,7 @@
             <h1 class="display-title hero-title" id="hero-title">Профессия<br>бизнес-<br>ассистент</h1>
             <div class="hero-tagline">
               <span class="hero-slash" aria-hidden="true"></span>
-              <p>Твоя точка в новой<br>реальности</p>
+              <p>Твоя точка роста<br>в новой реальности</p>
             </div>
             <div class="hero-actions">
               <a class="button-primary" href="#lessons">
@@ -581,7 +578,9 @@
             </ul>
           </div>
 
-          <div class="hero-art" aria-hidden="true"></div>
+          <div class="hero-art" aria-hidden="true">
+            <img src="assets/hero-art.svg" alt="" width="780" height="700" decoding="async">
+          </div>
         </div>
       </div>
     </section>
