@@ -37,6 +37,7 @@
       background:var(--acid);
       color:var(--ink);
       font-family:var(--sans);
+      overflow-x:hidden;
       overflow-x:clip;
     }
     img,svg{max-width:100%}
@@ -91,15 +92,15 @@
 
     /* Hero */
     .hero{
-      min-height:100dvh;
       min-height:100svh;
+      min-height:100dvh;
       background:var(--acid);
       overflow:hidden;
     }
     .hero-shell{
       width:min(100%,var(--max));
-      min-height:100dvh;
       min-height:100svh;
+      min-height:100dvh;
       margin-inline:auto;
       padding:clamp(20px,2.1vw,32px) var(--gutter) clamp(24px,3.2vw,44px);
       display:flex;
@@ -360,7 +361,7 @@
       .benefit svg{width:29px;height:29px;flex-basis:29px}
       .about-shell{grid-template-columns:minmax(0,1fr) minmax(310px,.9fr);gap:52px}
       .format-shell{grid-template-columns:minmax(240px,.75fr) minmax(0,1.25fr);gap:50px}
-      .format-emblem{width:min(36vw,340px)}
+      .format-emblem{width:min(30vw,260px)}
       .lesson-card{min-height:360px}
     }
     @media(min-width:768px) and (max-width:1023px){
@@ -395,7 +396,7 @@
       :root{--gutter:22px}
       html{scroll-snap-type:none;scroll-padding-top:0}
       .screen{min-height:100dvh}
-      .hero{min-height:100dvh;min-height:100svh}
+      .hero{min-height:100svh;min-height:100dvh}
       .hero-shell{
         min-height:100dvh;min-height:100svh;
         padding: max(17px,env(safe-area-inset-top)) var(--gutter) max(22px,env(safe-area-inset-bottom));
@@ -479,6 +480,14 @@
       .format-fact{padding:10px 7px}
       .format-fact span{font-size:8px}
       .lesson-card h3{font-size:31px}
+    }
+    @media(max-width:359px){
+      :root{--gutter:16px}
+      .topbar{gap:6px}
+      .brand{width:70vw}
+      .hero-title{font-size:39px}
+      .hero-art{right:-92px;width:220px}
+      .benefit{font-size:7.5px}
     }
     @media(max-height:760px) and (max-width:767px){
       .hero-shell{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
