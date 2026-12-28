@@ -82,7 +82,7 @@ jobs:
                 mobileMenuAvailable:!!menuButton && getComputedStyle(menuButton).display !== 'none',
                 heroArtLoaded:!!art && art.complete && art.naturalWidth > 0,
                 heroArtNaturalSize:art ? [art.naturalWidth,art.naturalHeight] : null,
-                heroVerticalGaps:width <= 767 ? {titleToTagline:gap(document.querySelector('.hero-title'),tagline),taglineToArt:gap(tagline,document.querySelector('.hero-art')),artToButton:gap(document.querySelector('.hero-art'),cta),buttonToBenefits:gap(cta,benefits)} : null,
+                heroVerticalGaps:innerWidth <= 767 ? {titleToTagline:gap(document.querySelector('.hero-title'),tagline),taglineToArt:gap(tagline,document.querySelector('.hero-art')),artToButton:gap(document.querySelector('.hero-art'),cta),buttonToBenefits:gap(cta,benefits)} : null,
                 clippedHeadings
               };
             });
